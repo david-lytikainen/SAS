@@ -11,6 +11,8 @@ UNANSWERED
 			Current behavior: Correct. The 9 a.m. scheduler selects events whose status is still In Progress and whose event date was before today in America/New_York. It marks those events Completed and queues the matches email. If an EO manually changes the status to Completed first, the scheduler skips that event, so it will not send the email the next morning.
 			- Follow Up: If an EO manually marks an event Completed, should the scheduler still send the matches email the next morning, or should manual completion mean no email? I understood your “no” as no immediate send, so I want to confirm the next-morning behavior.
 				on the UI, I did not see any way for an event organizer to Mark an event as complete. Is there anyway? Look in the UI and the backend.
+				There is no “Mark Complete” control in the UI. The backend does have an authenticated `PATCH /events/<event_id>/status` route that accepts `Completed`; changing status through that route does not queue the matches email, and the next-day scheduler then skips the event because it is no longer `In Progress`.
+				- Follow Up: Since the UI has no manual completion control, do you want me to add one? If so, should it queue the matches email immediately, or should that email remain exclusive to scheduler auto-completion?
 
 - couple qs about during event:
 	1 i think its fine that each round is manually started so the EO can gauge mid event if everyone is ready, but thoughts?
@@ -19,6 +21,10 @@ UNANSWERED
 		1. I agree with keeping each round manually started. It lets the organizer check that people have finished moving and are ready before the next timer begins. The tradeoff is that the organizer has to manage every transition, but that seems appropriate for an in-person event.
 		2. A single midpoint break makes sense. `ceil(max_rounds / 2)` is a reasonable place to insert it. I would choose one clear default, 10 minutes, rather than a 10–15 minute range. The timer can announce the break, and the organizer can skip it to start the next round early. When the countdown ends, I recommend leaving the event ready for the organizer to start the next round instead of starting it automatically, so attendees are not rushed back from the break.
 			make it 15min. should this be stored in the event_timer table row?
+			Yes. `event_timers` already has a per-event `break_duration` value in seconds, so we can store 900 there without adding a table or column. The current default is 90 seconds, and the API currently limits custom breaks to 600 seconds; 15 minutes needs those defaults and validation updated. Today the timer treats every non-final round as followed by a break, rather than only adding one at the midpoint.
+			- Follow Up: Should I change it to one 15-minute break after `ceil(final_round / 2)`, store 900 seconds on each event timer, use 900 seconds as the default for new timers, and keep the organizer's existing skip and duration controls? Existing timer rows would keep their current duration unless you want them updated too.
+
+ANSWERED
 
 - on another note, help me answer this: pros and cons of keeping the add walkin attendee as is right now (which requires payment to us) and 
 	changing it to the add walkin attendee can auto check in any user here without their stripe payment (maybe we tell them to collect money there in person)
@@ -30,8 +36,6 @@ UNANSWERED
 	- A middle option is to retain Stripe checkout and automatically check in an authorized walk-in after Stripe confirms payment. That preserves the fee and removes the organizer's final check-in step, but the attendee still needs to refresh and complete checkout.
 	- My recommendation: keep the current payment requirement for now. If you later want to accept cash, make it an explicit offline-payment path with a distinct record and clear organizer confirmation, rather than an unrestricted auto-check-in button. [Stripe application fees](https://docs.stripe.com/connect/marketplace/tasks/app-fees)
 		keep as is
-
-ANSWERED
 
 - what is business profile 7999 for stripe? this is probably fine to set for them to give an easier UX, right?
 	`7999` is the merchant category code currently prefilled for new Stripe Express accounts. Visa's card-network manual classifies `7999` as Recreation Services (Not Elsewhere Classified) and `7273` as Dating Services. `7273` appears more specific for speed-dating events, but Visa's categories alone do not confirm Stripe's classification for these connected accounts. I would not automatically set `7999` just to simplify onboarding; I would confirm the right category with Stripe first. Reference: https://usa.visa.com/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf
