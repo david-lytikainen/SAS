@@ -2490,3 +2490,13 @@ Updated and pushed the KC question tracker in commit `c1412328`.
 The upload issue is marked deferred per your direction. I left the reservation and status design questions open, including the Stripe timing decision: Checkout Sessions can’t be configured to expire sooner than 30 minutes. [Stripe documentation](https://docs.stripe.com/api/checkout/sessions/create#checkout_session_create-expires_at)
 
 No code or tests were changed. `git diff --check` reported trailing whitespace on the blank response lines and existing text; I preserved them to keep the requested reply spaces and wording.
+Implemented the KC 30-minute artwork hold. Starting checkout reserves the piece; after the hold expires, the API checks the previous Stripe session and closes it before allowing another buyer to start checkout. Paid sessions mark the artwork sold. I also updated the startup SQL, deployment TODO, and FEATURES.
+
+I left the order-status change open pending your direction on how to migrate existing `accepted` and `declined` orders, and whether to build the numbered wizard now or update the current page first. The SAS timer question is also still open: should existing timers keep their saved break duration or change to 900 seconds?
+
+Python syntax compilation passed. No tests or UI build were run; no UI files changed.
+
+Pushed both commits:
+
+- Parent tracker: `82adcf2c`
+- KC API: `dd9598e`
