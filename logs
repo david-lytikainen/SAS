@@ -2460,3 +2460,13 @@ Reviewed all five numbered project trackers. KC and CLC still have unresolved de
 In SAS, I documented that organizers have no UI control to mark an event complete, though an authenticated API route can do it. Manually completing an event through that route means the scheduler skips it and sends no matches email. I also confirmed that `event_timers` already stores each event’s break duration; the current default is 90 seconds and the API limit is 10 minutes. I recorded follow-up questions about adding a completion control and changing the break to a 15-minute midpoint break.
 
 I moved your “keep as is” walk-in payment discussion to ANSWERED without changing its wording. The tracker update is pushed in commit `16a96afb`. No code changed.
+
+tokens used
+10,423,848
+Removed the unused SAS event-status route and recorded the decision in the trackers. The scheduler remains responsible for completing events and queuing match emails.
+
+Committed and pushed:
+- `sas-api`: `09b740f`
+- `/opt/SAS`: `247fc612`
+
+Both repos are clean. The 15-minute midpoint-break question remains open in `1_SAS/0_QUESTIONS`. No tests or UI build were run.
