@@ -1,12 +1,20 @@
 TODO
-- the grant access function in walkin - dangerous?
-	allow existing checkout what is this var?
-	is the intro platform fee and standard platform fee held in the backend and UI?
-	what is business profile 7999 for stripe? this is probably fine to set for them to give an easier UX, right?
-	is the event completed email the one that tells them to see their matches? this can be immediately sent?? i thought only the scheduler would send this or is _deliver_event_completed_email only sent one by one in the scheduler?
-	what are the registered female and male counts even used for?
 -
 DONE
+- Answer SAS Questions
+	Answered these existing questions in `0_QUESTIONS`; the original question wording is preserved below.
+	- the grant access function in walkin - dangerous?
+		The walk-in SQL uses bound parameters for event IDs, user IDs, and search text; those inputs are not interpolated into SQL.
+		allow existing checkout what is this var?
+			It allows an already-paid Stripe checkout to finish registration if it started before registration closed or capacity filled; it skips only the full-capacity and gender-cap checks.
+		is the intro platform fee and standard platform fee held in the backend and UI?
+			Yes. The backend charges the fees and the event creation UI displays them and enforces the minimum; the two copies must stay in sync.
+		what is business profile 7999 for stripe? this is probably fine to set for them to give an easier UX, right?
+			The `7999` prefill was removed so Stripe can classify organizers from their onboarding details.
+		is the event completed email the one that tells them to see their matches? this can be immediately sent?? i thought only the scheduler would send this or is _deliver_event_completed_email only sent one by one in the scheduler?
+			The scheduler queues one match email per attendee after it completes an eligible event; the queue worker processes those emails about once a minute. The unused manual status route was removed.
+		what are the registered female and male counts even used for?
+			The UI uses them to decide whether a waitlisted attendee is currently eligible to sign up under the 60/40 limit; the API enforces that same limit.
 - Remove Status Route
 	Remove the uncalled manual event-status API endpoint.
 		The route had no callers; scheduler completion remains unchanged.
