@@ -13,7 +13,7 @@ UNANSWERED
 				on the UI, I did not see any way for an event organizer to Mark an event as complete. Is there anyway? Look in the UI and the backend.
 				There is no “Mark Complete” control in the UI. The backend does have an authenticated `PATCH /events/<event_id>/status` route that accepts `Completed`; changing status through that route does not queue the matches email, and the next-day scheduler then skips the event because it is no longer `In Progress`.
 				- Follow Up: Since the UI has no manual completion control, do you want me to add one? If so, should it queue the matches email immediately, or should that email remain exclusive to scheduler auto-completion?
-
+					is that patch used anywhere? if not remove it. we should not account anything for this case then
 - couple qs about during event:
 	1 i think its fine that each round is manually started so the EO can gauge mid event if everyone is ready, but thoughts?
 	2 want to encourage some kind of mid-event break for bathroom, eating, mingling free form - should we just do ceil(max_rounds/2) and after that round add a default 10-15min break baked in? then the timer could just say time for a 10min break! - thoughts? which could be autoskipped by the EO if they want
