@@ -5,7 +5,7 @@ UNANSWERED
 	- Follow Up: What exact message should other shoppers see while the artwork is held? Suggested wording: “This artwork is temporarily reserved while another customer checks out. Please check back in 15 minutes if it’s still available.”
 			yes
 				- Follow Up: Stripe Checkout sessions can be configured to expire only 30 minutes to 24 hours after creation (Stripe docs: https://docs.stripe.com/api/checkout/sessions/create#checkout_session_create-expires_at). After our 15-minute hold ends, the first customer’s Stripe page could still accept payment while a second customer starts checkout, so both could pay. Should we keep your 15-minute hold and have the server expire the old open Stripe session when another customer tries to buy, or should the hold last 30 minutes to match Stripe’s minimum session expiry?
-					
+					30min is good
 - Recover Gallery Payments: Gallery orders rely on the webhook to become paid, while the existing return-page payment confirmation only handles commissions. Should I extend payment confirmation to direct gallery purchases and inquiry purchases, keeping the existing processing message until the server verifies payment? This would recover paid orders when a webhook is delayed or missed.
 	i dont understand ELI5
 		Simple example: a customer pays Stripe for a gallery piece. Stripe sends the app a message confirming payment, but that message can arrive a little later. The customer’s browser returns to the order page first; the page checks the app once, sees no saved order yet, and shows “Order not found” even though Stripe charged them. The delayed Stripe message may create the order afterward. The proposed fix makes the return page ask the server to verify the Checkout payment with Stripe and finish saving the paid gallery order if needed, so the customer sees the order instead of a false error. It does not charge the customer again or change the price.
@@ -24,7 +24,7 @@ UNANSWERED
 			i want the strings to be exactly this in the DB so there is no to lowercase/uppercasing the first letter when displaying if that makes sense. a submitted order stays there until the admin quotes a number. after this it sits in payment until the customer pays then it moves to in peogress uf that makes sense
 				there will be no decline button just Pay Now
 					- Follow Up: Should these five status values apply only to commission requests, leaving gallery orders with their current statuses? The `commission_statuses` table is shared by both today. Also, should I remove the admin “Mark Accepted” option for off-app payments so a commission only moves from `Payment` to `In Progress` after Stripe confirms a `Pay Now` payment?
-						
+						both can use the same statuses, yes remove that
 ANSWERED
 - Handle Interrupted Uploads: Commission submission saves the order before uploading its reference files, so an upload failure can leave a saved request while the customer sees an error and may submit again. Should failed uploads cancel the whole submission and clean up its files, or should the request stay saved with a way to retry only the failed images? Please choose the customer experience before I change it.
 	when you bring up an error like this, stop being so abstract. 
