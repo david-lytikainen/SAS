@@ -2,6 +2,9 @@ TODO
 -
 
 DONE
+- Shared Order Statuses
+	Commission and gallery orders now use the five agreed status values.
+	Payment confirmation advances orders to In Progress; decline and manual-accept controls are removed. Existing database rows remain unchanged.
 - Reserve Gallery Artwork
 	Each priced artwork now has a 30-minute exclusive Checkout hold.
 	Implemented row-locked reservations and closes stale Stripe sessions before a piece is released.
