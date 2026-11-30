@@ -2480,3 +2480,13 @@ No code changed. These design choices still need your direction:
 - SAS’s midpoint-break details and CLC’s three open questions remain unanswered in their trackers.
 
 Committed and pushed to `/opt/SAS`: `5d99a53b`. All child repos are clean. No tests or builds were run.
+The upload issue is marked deferred per your direction. I left the reservation and status design questions open, including the Stripe timing decision: Checkout Sessions can’t be configured to expire sooner than 30 minutes. [Stripe documentation](https://docs.stripe.com/api/checkout/sessions/create#checkout_session_create-expires_at)
+
+No code or tests were changed. `git diff --check` reported trailing whitespace on the blank response lines and existing text; I preserved them to keep the requested reply spaces and wording.
+tokens used
+10,833,024
+Updated and pushed the KC question tracker in commit `c1412328`.
+
+The upload issue is marked deferred per your direction. I left the reservation and status design questions open, including the Stripe timing decision: Checkout Sessions can’t be configured to expire sooner than 30 minutes. [Stripe documentation](https://docs.stripe.com/api/checkout/sessions/create#checkout_session_create-expires_at)
+
+No code or tests were changed. `git diff --check` reported trailing whitespace on the blank response lines and existing text; I preserved them to keep the requested reply spaces and wording.
