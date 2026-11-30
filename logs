@@ -2500,3 +2500,13 @@ Pushed both commits:
 
 - Parent tracker: `82adcf2c`
 - KC API: `dd9598e`
+11,352,184
+Implemented and pushed the shared order status flow.
+
+- New commission and gallery orders use `Submitted`, `Payment`, `In Progress`, `Shipped`, and `Delivered`. Verified payment moves an order to `In Progress`; admin controls advance paid orders through `Shipped` and `Delivered`. Decline and manual acceptance controls are removed.
+- Existing database rows remain unchanged, as requested. Fresh installs seed the five new statuses; existing databases add them without migrating old rows. The wizard screen was not added.
+- The `kc-ui` production build succeeded, and the API compiled. I did not run tests.
+
+Commits pushed: API `1175db3`, UI `05baedb`, parent tracker `0ec80f8d`. All three repositories are clean and up to date.
+
+The gallery payment recovery question is still open in [0_QUESTIONS](/opt/SAS/0_KC/0_QUESTIONS:2).
