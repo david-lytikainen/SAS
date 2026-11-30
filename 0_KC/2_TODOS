@@ -1,5 +1,5 @@
 - Set `DATABASE_URL` for `kc-api` and run `kc-api/sql/001_startup.sql` before testing against a fresh database.
-- Run `kc-api/sql/001_startup.sql` on an existing database too, since it now includes the later confirmation, comment-email, and gallery-image backfills.
+- Run `kc-api/sql/001_startup.sql` on an existing database too, since it now includes the later confirmation, comment-email, gallery-image backfills, and gallery reservation fields.
 - Run `kc-api/sql/20260911_add_review_promotion_codes.sql` on the existing production database before enabling review reward codes.
 - Set `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` for `kc-api` so startup can bootstrap the admin login.
 - Provide AWS credentials in the runtime environment so signed gallery URLs and admin uploads can work.

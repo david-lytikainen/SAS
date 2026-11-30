@@ -37,3 +37,4 @@
 - Order Type Bubble: Kyra's `All Orders` cards now show a small neutral bubble in the top-right header so commission, gallery order, and gallery inquiry rows are easier to scan.
 - Single Image Detail: gallery detail pages now hide the mini preview strip when an item only has one image.
 - Seamless Review Checkout: direct gallery buying no longer asks for an email before opening Stripe Checkout, where buyers enter their email and any review reward code.
+- Temporary Artwork Holds: Tap Buy Now on priced artwork; checkout reserves that piece for 30 minutes, and other buyers see when it is temporarily unavailable.

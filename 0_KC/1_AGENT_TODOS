@@ -1,6 +1,10 @@
 TODO
 -
+
 DONE
+- Reserve Gallery Artwork
+	Each priced artwork now has a 30-minute exclusive Checkout hold.
+	Implemented row-locked reservations and closes stale Stripe sessions before a piece is released.
 - revert that weird thing you did at the bottom of cron.sh
 	Restored the unconditional `git add .`, commit, and push commands at the bottom of `cron.sh`.
 - create me a script in the back end that converts all image uploads to AVIF. I want maximize compression. Basically the script will convert the image type to this format but if it cannot, it will leave the image as is. This script will be used whenever in this project we are uploading an image to Amazon S3.

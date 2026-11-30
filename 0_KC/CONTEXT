@@ -2,4 +2,6 @@ art commission website with two main purposes: displaying a gallery of her art a
 amazon s3 will be used for storing her gallery and for storing any uploads that users upload with their commission request
 stripe will be used for payment
 
+Priced gallery artwork is reserved for 30 minutes when a buyer starts Stripe Checkout. An expired open checkout is closed before another buyer can reserve the artwork, and completed payment marks the piece sold.
+
 i want to be involved in all architectural decisions which obviously is very important for table building
