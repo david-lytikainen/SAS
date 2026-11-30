@@ -7,6 +7,9 @@ TODO
 	what are the registered female and male counts even used for?
 -
 DONE
+- Remove Status Route
+	Remove the uncalled manual event-status API endpoint.
+		The route had no callers; scheduler completion remains unchanged.
 - Remove Stripe MCC
 	Let Stripe classify organizers from onboarding details without a fixed MCC.
 		Removed the `7999` prefill from new Connect accounts.

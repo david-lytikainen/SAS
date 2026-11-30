@@ -1,5 +1,16 @@
 UNANSWERED
 
+- couple qs about during event:
+	1 i think its fine that each round is manually started so the EO can gauge mid event if everyone is ready, but thoughts?
+	2 want to encourage some kind of mid-event break for bathroom, eating, mingling free form - should we just do ceil(max_rounds/2) and after that round add a default 10-15min break baked in? then the timer could just say time for a 10min break! - thoughts? which could be autoskipped by the EO if they want
+	- Agent response:
+		1. I agree with keeping each round manually started. It lets the organizer check that people have finished moving and are ready before the next timer begins. The tradeoff is that the organizer has to manage every transition, but that seems appropriate for an in-person event.
+		2. A single midpoint break makes sense. `ceil(max_rounds / 2)` is a reasonable place to insert it. I would choose one clear default, 10 minutes, rather than a 10–15 minute range. The timer can announce the break, and the organizer can skip it to start the next round early. When the countdown ends, I recommend leaving the event ready for the organizer to start the next round instead of starting it automatically, so attendees are not rushed back from the break.
+			make it 15min. should this be stored in the event_timer table row?
+			Yes. `event_timers` already has a per-event `break_duration` value in seconds, so we can store 900 there without adding a table or column. The current default is 90 seconds, and the API currently limits custom breaks to 600 seconds; 15 minutes needs those defaults and validation updated. Today the timer treats every non-final round as followed by a break, rather than only adding one at the midpoint.
+			- Follow Up: Should I change it to one 15-minute break after `ceil(final_round / 2)`, store 900 seconds on each event timer, use 900 seconds as the default for new timers, and keep the organizer's existing skip and duration controls? Existing timer rows would keep their current duration unless you want them updated too.
+
+ANSWERED
 - is the event completed email the one that tells them to see their matches? this can be immediately sent?? i thought only the scheduler would send this or is _deliver_event_completed_email only sent one by one in the scheduler?
 	Yes, it tells each attendee to visit Saved & Single to see whether they have matches. Event completion queues one email job per attendee; the scheduler processes queued jobs about once a minute, so it is not sent immediately.
 		so they are sent in 2 paths? 
@@ -14,17 +25,9 @@ UNANSWERED
 				There is no “Mark Complete” control in the UI. The backend does have an authenticated `PATCH /events/<event_id>/status` route that accepts `Completed`; changing status through that route does not queue the matches email, and the next-day scheduler then skips the event because it is no longer `In Progress`.
 				- Follow Up: Since the UI has no manual completion control, do you want me to add one? If so, should it queue the matches email immediately, or should that email remain exclusive to scheduler auto-completion?
 					is that patch used anywhere? if not remove it. we should not account anything for this case then
-- couple qs about during event:
-	1 i think its fine that each round is manually started so the EO can gauge mid event if everyone is ready, but thoughts?
-	2 want to encourage some kind of mid-event break for bathroom, eating, mingling free form - should we just do ceil(max_rounds/2) and after that round add a default 10-15min break baked in? then the timer could just say time for a 10min break! - thoughts? which could be autoskipped by the EO if they want
-	- Agent response:
-		1. I agree with keeping each round manually started. It lets the organizer check that people have finished moving and are ready before the next timer begins. The tradeoff is that the organizer has to manage every transition, but that seems appropriate for an in-person event.
-		2. A single midpoint break makes sense. `ceil(max_rounds / 2)` is a reasonable place to insert it. I would choose one clear default, 10 minutes, rather than a 10–15 minute range. The timer can announce the break, and the organizer can skip it to start the next round early. When the countdown ends, I recommend leaving the event ready for the organizer to start the next round instead of starting it automatically, so attendees are not rushed back from the break.
-			make it 15min. should this be stored in the event_timer table row?
-			Yes. `event_timers` already has a per-event `break_duration` value in seconds, so we can store 900 there without adding a table or column. The current default is 90 seconds, and the API currently limits custom breaks to 600 seconds; 15 minutes needs those defaults and validation updated. Today the timer treats every non-final round as followed by a break, rather than only adding one at the midpoint.
-			- Follow Up: Should I change it to one 15-minute break after `ceil(final_round / 2)`, store 900 seconds on each event timer, use 900 seconds as the default for new timers, and keep the organizer's existing skip and duration controls? Existing timer rows would keep their current duration unless you want them updated too.
+					I checked the API and UI: this endpoint was only defined here, with no frontend API-client call, UI action, or other code caller. I removed the unused route, so manual event-status changes are no longer supported; the scheduler remains the path that completes events and queues their matches emails.
 
-ANSWERED
+
 
 - on another note, help me answer this: pros and cons of keeping the add walkin attendee as is right now (which requires payment to us) and 
 	changing it to the add walkin attendee can auto check in any user here without their stripe payment (maybe we tell them to collect money there in person)
