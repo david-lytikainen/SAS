@@ -2470,3 +2470,13 @@ Committed and pushed:
 - `/opt/SAS`: `247fc612`
 
 Both repos are clean. The 15-minute midpoint-break question remains open in `1_SAS/0_QUESTIONS`. No tests or UI build were run.
+I added the current commission-status list and exact examples for the gallery-payment and interrupted-upload cases to KC’s questions. In SAS, I moved the already answered questions from TODO to DONE without changing their wording.
+
+No code changed. These design choices still need your direction:
+
+- KC’s exact message for a 15-minute artwork hold.
+- Whether to add the gallery-payment confirmation fix.
+- Whether failed commission uploads should cancel and clean up, or keep the order and allow retries.
+- SAS’s midpoint-break details and CLC’s three open questions remain unanswered in their trackers.
+
+Committed and pushed to `/opt/SAS`: `5d99a53b`. All child repos are clean. No tests or builds were run.
