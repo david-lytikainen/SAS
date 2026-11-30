@@ -4,15 +4,15 @@ UNANSWERED
 	15 minute reserve
 	- Follow Up: What exact message should other shoppers see while the artwork is held? Suggested wording: “This artwork is temporarily reserved while another customer checks out. Please check back in 15 minutes if it’s still available.”
 			yes
+				- Follow Up: Stripe Checkout sessions can be configured to expire only 30 minutes to 24 hours after creation (Stripe docs: https://docs.stripe.com/api/checkout/sessions/create#checkout_session_create-expires_at). After our 15-minute hold ends, the first customer’s Stripe page could still accept payment while a second customer starts checkout, so both could pay. Should we keep your 15-minute hold and have the server expire the old open Stripe session when another customer tries to buy, or should the hold last 30 minutes to match Stripe’s minimum session expiry?
+					
 - Recover Gallery Payments: Gallery orders rely on the webhook to become paid, while the existing return-page payment confirmation only handles commissions. Should I extend payment confirmation to direct gallery purchases and inquiry purchases, keeping the existing processing message until the server verifies payment? This would recover paid orders when a webhook is delayed or missed.
 	i dont understand ELI5
 		Simple example: a customer pays Stripe for a gallery piece. Stripe sends the app a message confirming payment, but that message can arrive a little later. The customer’s browser returns to the order page first; the page checks the app once, sees no saved order yet, and shows “Order not found” even though Stripe charged them. The delayed Stripe message may create the order afterward. The proposed fix makes the return page ask the server to verify the Checkout payment with Stripe and finish saving the paid gallery order if needed, so the customer sees the order instead of a false error. It does not charge the customer again or change the price.
 				dont understand
-- Handle Interrupted Uploads: Commission submission saves the order before uploading its reference files, so an upload failure can leave a saved request while the customer sees an error and may submit again. Should failed uploads cancel the whole submission and clean up its files, or should the request stay saved with a way to retry only the failed images? Please choose the customer experience before I change it.
-	when you bring up an error like this, stop being so abstract. 
-	tell me the EXACT error case like this: User does blank -> user sees blank -> etc
-		Exact example: Customer fills in the commission form and attaches two reference images -> clicks “Create order” -> the API saves the order row and starts uploading both images to S3 -> the first image uploads, but S3 rejects the second image or the connection drops -> the API request fails before it saves the image records or sends the submission email -> the form stays open and displays “Request failed.” -> the saved order is still visible in Kyra’s admin orders, but the customer was never given its order number or link -> if they submit again, a second order is created, and the first uploaded S3 image may be left unused. The choice is whether to remove that incomplete order and any uploaded files automatically, or keep the order and give the customer a way to retry only the failed uploads.
-			dont worry about this for now
+					Very simply: you pay -> Stripe knows you paid -> the website has not heard from Stripe yet -> the website says it cannot find your order. The proposed fix makes the website check Stripe before showing that error; if Stripe says “paid,” the website shows your order.
+					- Follow Up: Is that explanation clear, and do you want this Stripe check added for gallery purchases?
+						
 - i want to restructure how the UI looks for both the admin and user for a commission request. meaning the flow of request -> quoted -> in progress, etc
 	first, give me the exact list of statuses. 
 	my vision is that the UI at the top will have 
@@ -23,7 +23,16 @@ UNANSWERED
 		change it to Submitted Payment In Progress Shipped Delivered
 			i want the strings to be exactly this in the DB so there is no to lowercase/uppercasing the first letter when displaying if that makes sense. a submitted order stays there until the admin quotes a number. after this it sits in payment until the customer pays then it moves to in peogress uf that makes sense
 				there will be no decline button just Pay Now
+					- Follow Up: Should these five status values apply only to commission requests, leaving gallery orders with their current statuses? The `commission_statuses` table is shared by both today. Also, should I remove the admin “Mark Accepted” option for off-app payments so a commission only moves from `Payment` to `In Progress` after Stripe confirms a `Pay Now` payment?
+						
 ANSWERED
+- Handle Interrupted Uploads: Commission submission saves the order before uploading its reference files, so an upload failure can leave a saved request while the customer sees an error and may submit again. Should failed uploads cancel the whole submission and clean up its files, or should the request stay saved with a way to retry only the failed images? Please choose the customer experience before I change it.
+	when you bring up an error like this, stop being so abstract. 
+	tell me the EXACT error case like this: User does blank -> user sees blank -> etc
+		Exact example: Customer fills in the commission form and attaches two reference images -> clicks “Create order” -> the API saves the order row and starts uploading both images to S3 -> the first image uploads, but S3 rejects the second image or the connection drops -> the API request fails before it saves the image records or sends the submission email -> the form stays open and displays “Request failed.” -> the saved order is still visible in Kyra’s admin orders, but the customer was never given its order number or link -> if they submit again, a second order is created, and the first uploaded S3 image may be left unused. The choice is whether to remove that incomplete order and any uploaded files automatically, or keep the order and give the customer a way to retry only the failed uploads.
+			dont worry about this for now
+		Deferred per your direction; no code change is requested now.
+
 - For the lowercase SQL TODO, should I replace every database operation in kc-api (reads, inserts, updates, deletes, and relationship loading) with handwritten parameterized SQL, or only replace read queries while keeping SQLAlchemy models and automatic writes? I recommend keeping SQLAlchemy for connections and transactions either way. I will lowercase SQL keywords and identifiers, while preserving case in customer data and string values.
 	only for reads
 - Disabling Stripe Link by allowing only `card` payments may also hide payment methods Stripe would otherwise show dynamically, such as wallets. Do you want KC checkout to stay card-only, or should I preserve eligible wallets while removing only Link?
