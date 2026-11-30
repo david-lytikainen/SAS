@@ -19,7 +19,7 @@ UNANSWERED
 					- Follow Up: Should these five status values apply only to commission requests, leaving gallery orders with their current statuses? The `commission_statuses` table is shared by both today. Also, should I remove the admin “Mark Accepted” option for off-app payments so a commission only moves from `Payment` to `In Progress` after Stripe confirms a `Pay Now` payment?
 						both can use the same statuses, yes remove that
 							- Follow Up: Existing orders can currently have `declined` or `accepted` saved in `commission_statuses`. Since your new list removes both, how should the migration handle those existing orders? Also, your original design described a numbered wizard with separate screens; should I implement that navigation now, or first update the statuses and payment controls in the existing order page?
-							
+								dont worry about migration, dont create the wizard screen yet
 ANSWERED
 - Prevent Double Sales: Two customers can open separate checkouts for the same artwork before either pays; marking it sold afterward does not close those existing checkouts. Should opening checkout reserve the piece for 30 minutes and show other buyers a temporary unavailable message, or should the first completed payment win and later payments be refunded? I recommend the reservation approach; please choose the hold duration and customer wording before I implement it.
 	15 minute reserve
