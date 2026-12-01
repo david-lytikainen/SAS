@@ -1,4 +1,10 @@
 UNANSWERED
+- Next most important implementation suggestion: now that review rewards can be earned and redeemed, do you want me to show a simple customer-facing note on the paid order page that makes it obvious a 10% review reward was already used on that purchase?
+	can you show in the stripe checkout page that they are using a 10% off because of their review?
+		The current Checkout setup lets customers enter their one-time review code; it does not automatically apply a reward by email. That code is linked to a coupon named “10% review reward,” and a valid code applies the 10% discount in Stripe Checkout. The existing TODO says a Checkout discount message was added, but the current session-creation code does not contain that message.
+		- Follow Up: Should Checkout apply the reward automatically when the email is already known (commission checkout), while direct gallery buyers enter their one-time code and see the discount after applying it?
+		
+	
 
 ANSWERED
 - Recover Gallery Payments: Gallery orders rely on the webhook to become paid, while the existing return-page payment confirmation only handles commissions. Should I extend payment confirmation to direct gallery purchases and inquiry purchases, keeping the existing processing message until the server verifies payment? This would recover paid orders when a webhook is delayed or missed.
@@ -94,12 +100,6 @@ ANSWERED
 	Answered in `1_AGENT_TODOS`: for API use, start with `gpt-5.6-terra`; if you need the cheapest test, try `gpt-5.6-luna` next with the expectation of a bigger quality drop.
 - Next most important implementation suggestion: do you want me to add a simple search box to Kyra's `All Orders` accordion next so she can quickly find an order by 6-digit order number or customer email?
 	no
-- Next most important implementation suggestion: now that review rewards can be earned and redeemed, do you want me to show a simple customer-facing note on the paid order page that makes it obvious a 10% review reward was already used on that purchase?
-	can you show in the stripe checkout page that they are using a 10% off because of their review?
-		The current Checkout setup lets customers enter their one-time review code; it does not automatically apply a reward by email. That code is linked to a coupon named “10% review reward,” and a valid code applies the 10% discount in Stripe Checkout. The existing TODO says a Checkout discount message was added, but the current session-creation code does not contain that message.
-		- Follow Up: Should Checkout apply the reward automatically when the email is already known (commission checkout), while direct gallery buyers enter their one-time code and see the discount after applying it?
-		
-	
 - Next most important implementation suggestion: now that review rewards redeem automatically, do you want me to show a simple admin-visible marker on orders that used the 10% reward so Kyra can see when and where a reward was spent?
 	no for now
 - Next most important implementation suggestion: now that reviews can earn the one-time 10% reward, do you want me to add actual discount redemption to checkout next, so eligible customers can use that reward on a later purchase instead of only tracking it in the database?
