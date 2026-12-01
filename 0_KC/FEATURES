@@ -38,3 +38,5 @@
 - Seamless Review Checkout: direct gallery buying no longer asks for an email before opening Stripe Checkout, where buyers enter their email and any review reward code.
 - Temporary Artwork Holds: Tap Buy Now on priced artwork; checkout reserves that piece for 30 minutes, and other buyers see when it is temporarily unavailable.
 - Shared Order Statuses: commissions and gallery orders use Submitted, Payment, In Progress, Shipped, and Delivered; customers select Pay Now after a quote, and successful payment starts production.
+
+- Gallery Payment Confirmation: After checkout, customers return to their order page, which verifies payment with Stripe and updates the order immediately.

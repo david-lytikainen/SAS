@@ -1,4 +1,6 @@
 UNANSWERED
+
+ANSWERED
 - Recover Gallery Payments: Gallery orders rely on the webhook to become paid, while the existing return-page payment confirmation only handles commissions. Should I extend payment confirmation to direct gallery purchases and inquiry purchases, keeping the existing processing message until the server verifies payment? This would recover paid orders when a webhook is delayed or missed.
 	i dont understand ELI5
 		Simple example: a customer pays Stripe for a gallery piece. Stripe sends the app a message confirming payment, but that message can arrive a little later. The customer’s browser returns to the order page first; the page checks the app once, sees no saved order yet, and shows “Order not found” even though Stripe charged them. The delayed Stripe message may create the order afterward. The proposed fix makes the return page ask the server to verify the Checkout payment with Stripe and finish saving the paid gallery order if needed, so the customer sees the order instead of a false error. It does not charge the customer again or change the price.
@@ -9,9 +11,9 @@ UNANSWERED
 						Commissions have a return-page fallback: Stripe sends the browser back with the Checkout session ID, and the app asks Stripe whether it was paid before marking the order paid. Gallery checkout currently returns without that session ID, so its order page waits for the webhook. The webhook can be delayed, which is why the gallery page can briefly fail to find a paid order.
 								- Follow Up: Should I add that same Stripe payment check to both direct gallery purchases and gallery inquiries?
 									sure
+							Correction: the gallery order is created before the customer opens Stripe Checkout, so a delayed webhook leaves it showing “Payment is still processing”; it does not cause “Order not found.” The return-page Stripe check now verifies the paid session and updates that existing gallery order immediately. It applies to direct gallery purchases and purchases started from an inquiry.
 			
 
-ANSWERED
 - i want to restructure how the UI looks for both the admin and user for a commission request. meaning the flow of request -> quoted -> in progress, etc
 	first, give me the exact list of statuses. 
 	my vision is that the UI at the top will have 

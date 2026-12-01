@@ -2,6 +2,8 @@ TODO
 -
 
 DONE
+- Verify Gallery Payments
+	Added Stripe session verification to direct and inquiry gallery checkout returns.
 - Shared Order Statuses
 	Commission and gallery orders now use the five agreed status values.
 	Payment confirmation advances orders to In Progress; decline and manual-accept controls are removed. Existing database rows remain unchanged.
