@@ -8,7 +8,7 @@ UNANSWERED
 						so commission reqs dont have this problem? why only gallery orders?
 						Commissions have a return-page fallback: Stripe sends the browser back with the Checkout session ID, and the app asks Stripe whether it was paid before marking the order paid. Gallery checkout currently returns without that session ID, so its order page waits for the webhook. The webhook can be delayed, which is why the gallery page can briefly fail to find a paid order.
 								- Follow Up: Should I add that same Stripe payment check to both direct gallery purchases and gallery inquiries?
-								
+									sure
 			
 
 ANSWERED
