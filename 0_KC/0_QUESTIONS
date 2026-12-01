@@ -5,7 +5,7 @@ UNANSWERED
 				dont understand
 					Very simply: you pay -> Stripe knows you paid -> the website has not heard from Stripe yet -> the website says it cannot find your order. The proposed fix makes the website check Stripe before showing that error; if Stripe says “paid,” the website shows your order.
 					- Follow Up: Is that explanation clear, and do you want this Stripe check added for gallery purchases?
-						
+						so commission reqs dont have this problem? why only gallery orders?
 
 ANSWERED
 - i want to restructure how the UI looks for both the admin and user for a commission request. meaning the flow of request -> quoted -> in progress, etc
