@@ -6,6 +6,10 @@ UNANSWERED
 					Very simply: you pay -> Stripe knows you paid -> the website has not heard from Stripe yet -> the website says it cannot find your order. The proposed fix makes the website check Stripe before showing that error; if Stripe says “paid,” the website shows your order.
 					- Follow Up: Is that explanation clear, and do you want this Stripe check added for gallery purchases?
 						so commission reqs dont have this problem? why only gallery orders?
+						Commissions have a return-page fallback: Stripe sends the browser back with the Checkout session ID, and the app asks Stripe whether it was paid before marking the order paid. Gallery checkout currently returns without that session ID, so its order page waits for the webhook. The webhook can be delayed, which is why the gallery page can briefly fail to find a paid order.
+								- Follow Up: Should I add that same Stripe payment check to both direct gallery purchases and gallery inquiries?
+								
+			
 
 ANSWERED
 - i want to restructure how the UI looks for both the admin and user for a commission request. meaning the flow of request -> quoted -> in progress, etc
@@ -90,6 +94,10 @@ ANSWERED
 	no
 - Next most important implementation suggestion: now that review rewards can be earned and redeemed, do you want me to show a simple customer-facing note on the paid order page that makes it obvious a 10% review reward was already used on that purchase?
 	can you show in the stripe checkout page that they are using a 10% off because of their review?
+		The current Checkout setup lets customers enter their one-time review code; it does not automatically apply a reward by email. That code is linked to a coupon named “10% review reward,” and a valid code applies the 10% discount in Stripe Checkout. The existing TODO says a Checkout discount message was added, but the current session-creation code does not contain that message.
+		- Follow Up: Should Checkout apply the reward automatically when the email is already known (commission checkout), while direct gallery buyers enter their one-time code and see the discount after applying it?
+		
+	
 - Next most important implementation suggestion: now that review rewards redeem automatically, do you want me to show a simple admin-visible marker on orders that used the 10% reward so Kyra can see when and where a reward was spent?
 	no for now
 - Next most important implementation suggestion: now that reviews can earn the one-time 10% reward, do you want me to add actual discount redemption to checkout next, so eligible customers can use that reward on a later purchase instead of only tracking it in the database?
