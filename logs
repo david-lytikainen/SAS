@@ -2510,3 +2510,13 @@ Implemented and pushed the shared order status flow.
 Commits pushed: API `1175db3`, UI `05baedb`, parent tracker `0ec80f8d`. All three repositories are clean and up to date.
 
 The gallery payment recovery question is still open in [0_QUESTIONS](/opt/SAS/0_KC/0_QUESTIONS:2).
+tokens used
+11,634,877
+I checked the numbered project folders. Their active TODO sections contain no actionable tasks, so I made no code changes.
+
+In KC’s `0_QUESTIONS`, I preserved your wording and added:
+
+- An explanation of why commission orders have a return-page payment check while gallery orders currently wait for the webhook, plus a question asking whether you want that check added to gallery purchases and inquiries.
+- A note that Checkout currently accepts review codes but does not automatically apply them by email, plus a question about how you want that to work.
+
+I committed and pushed the tracker update: `8dc2df6a` (`Clarify KC checkout questions`). The worktree is clean.
