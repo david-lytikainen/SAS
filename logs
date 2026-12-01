@@ -2520,3 +2520,13 @@ In KC’s `0_QUESTIONS`, I preserved your wording and added:
 - A note that Checkout currently accepts review codes but does not automatically apply them by email, plus a question about how you want that to work.
 
 I committed and pushed the tracker update: `8dc2df6a` (`Clarify KC checkout questions`). The worktree is clean.
+         session.commit()
+         refresh(session, gallery_order)
+
+tokens used
+11,822,047
+Implemented gallery payment verification for direct purchases and purchases started from inquiries. Both Stripe return URLs now include the Checkout session ID; the API verifies that Stripe reports payment and updates the existing order. The return path and webhook lock the order row to prevent duplicate confirmation emails. The order page already handles the confirmation response and refreshes pending payments.
+
+I corrected the tracker to explain that delayed webhooks leave gallery orders processing; the order already exists. The review discount question remains at the top of [KC’s `0_QUESTIONS`](/opt/SAS/0_KC/0_QUESTIONS:1) for your direction. I recorded the completed task in [`1_AGENT_TODOS`](/opt/SAS/0_KC/1_AGENT_TODOS:5) and added customer access instructions to [`FEATURES`](/opt/SAS/0_KC/FEATURES:42).
+
+Python syntax compilation passed. I did not run tests or a UI build; no UI code changed. Both touched repos are clean, committed, and pushed: API `1052647` and SAS tracker `7f754751`.
