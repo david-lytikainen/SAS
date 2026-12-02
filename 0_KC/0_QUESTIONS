@@ -4,7 +4,17 @@ UNANSWERED
 		The current Checkout setup lets customers enter their one-time review code; it does not automatically apply a reward by email. That code is linked to a coupon named “10% review reward,” and a valid code applies the 10% discount in Stripe Checkout. The existing TODO says a Checkout discount message was added, but the current session-creation code does not contain that message.
 		- Follow Up: Should Checkout apply the reward automatically when the email is already known (commission checkout), while direct gallery buyers enter their one-time code and see the discount after applying it?
 			explain this whole process including redemption pls i forget
-	
+				Simple example:
+				1. A customer’s order is marked Delivered, and they leave a review with a star rating and written comment.
+				2. The app creates a unique Stripe code for that review, such as `KYRA...`. The code is for 10% off one later purchase. The app stores the code and its Stripe ID on that review in the existing `customer_reviews` table; it does not need a new table.
+				3. At the next checkout, the customer enters the code in Stripe’s promotion-code box. Stripe shows the 10% discount and the reduced total before they pay. If they do not enter the code, they pay the full amount and can use the code on a later checkout.
+				4. After Stripe confirms the payment, the app records the discount amount and which order used the code. That is when the reward is marked redeemed. Opening checkout or typing the code alone does not consume it; an unsuccessful or abandoned checkout does not count as redemption.
+				5. Stripe limits the code to one use, so it cannot discount a second completed purchase.
+				Right now the code-entry flow is what the code does: both commission and gallery checkout allow a promotion code, but neither automatically finds a reward by email. The existing TODO’s “automatic” description does not match the current checkout code. For a commission, the customer email is already known before checkout, so we could look up and apply their unused reward automatically. For a direct gallery purchase, the email is collected inside Stripe after checkout starts, so the app cannot look up the reward first without changing the flow; the one-time code can still be entered there.
+				Decision recorded from your earlier answers: automatically apply an unused reward when a commission checkout already knows the customer email; for direct gallery purchases, let the customer enter the one-time code in Stripe Checkout because email is collected there. Mark the reward redeemed only after Stripe confirms payment.
+				- Follow Up: When a customer buys through a gallery inquiry, their email is already known. Should that checkout automatically apply an unused reward by email like a commission checkout, or keep the code-entry flow like a direct gallery purchase?
+					
+
 
 ANSWERED
 - Recover Gallery Payments: Gallery orders rely on the webhook to become paid, while the existing return-page payment confirmation only handles commissions. Should I extend payment confirmation to direct gallery purchases and inquiry purchases, keeping the existing processing message until the server verifies payment? This would recover paid orders when a webhook is delayed or missed.
