@@ -3,7 +3,7 @@ UNANSWERED
 	can you show in the stripe checkout page that they are using a 10% off because of their review?
 		The current Checkout setup lets customers enter their one-time review code; it does not automatically apply a reward by email. That code is linked to a coupon named “10% review reward,” and a valid code applies the 10% discount in Stripe Checkout. The existing TODO says a Checkout discount message was added, but the current session-creation code does not contain that message.
 		- Follow Up: Should Checkout apply the reward automatically when the email is already known (commission checkout), while direct gallery buyers enter their one-time code and see the discount after applying it?
-		
+			explain this whole process including redemption pls i forget
 	
 
 ANSWERED
