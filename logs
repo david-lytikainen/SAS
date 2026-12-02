@@ -2540,3 +2540,13 @@ Currently, neither commission nor gallery checkout automatically matches a rewar
 I recorded this explanation in the open KC question thread and added one follow-up: should a purchase started from a gallery inquiry auto apply the reward, since that customer’s email is already known, or use code entry like a direct gallery purchase? I left implementation pending that choice.
 
 Committed and pushed the tracker update as `dbdc62ef` (`Explain KC review reward redemption`). No code changes were made; all three repositories are clean.
+
+tokens used
+12,277,542
+Yes. The existing `event_timers` row already stores one break duration per event, and the organizer’s timer settings popup already sends it to the API. If the long break happens only after round `ceil(num_rounds / 2)`, that saved duration can apply just to that break; no per-round table or column is needed.
+
+I recorded that explanation in `1_SAS/0_QUESTIONS`. The implementation would also need to change the current behavior, which starts a break after every non-final round, and raise the API’s 600-second limit to 900 seconds.
+
+The open question is whether to leave existing timers at their saved durations while new timers default to 15 minutes, or change existing timers to 15 minutes too. I left implementation pending that choice.
+
+Committed and pushed the tracker update to the parent repository as `80f2efa2`. No code was changed; the repositories are clean.
