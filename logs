@@ -2530,3 +2530,13 @@ Implemented gallery payment verification for direct purchases and purchases star
 I corrected the tracker to explain that delayed webhooks leave gallery orders processing; the order already exists. The review discount question remains at the top of [KC’s `0_QUESTIONS`](/opt/SAS/0_KC/0_QUESTIONS:1) for your direction. I recorded the completed task in [`1_AGENT_TODOS`](/opt/SAS/0_KC/1_AGENT_TODOS:5) and added customer access instructions to [`FEATURES`](/opt/SAS/0_KC/FEATURES:42).
 
 Python syntax compilation passed. I did not run tests or a UI build; no UI code changed. Both touched repos are clean, committed, and pushed: API `1052647` and SAS tracker `7f754751`.
+1. Once an order is marked **Delivered**, the customer can leave a review with a star rating and written comment.
+2. The app creates a unique Stripe code for 10% off one later purchase and stores it on that review in the existing `customer_reviews` table.
+3. At checkout, entering the code applies the discount and shows the reduced total before payment. Stripe Checkout supports both customer-entered promotion codes and discounts applied when the Checkout session is created. [Stripe Checkout Session API](https://docs.stripe.com/api/checkout/sessions/create)
+4. After Stripe confirms payment, the app records which order used the reward and marks it redeemed. Starting checkout or abandoning it does not use the reward; Stripe limits the code to one use.
+
+Currently, neither commission nor gallery checkout automatically matches a reward by email, despite the existing TODO saying automatic redemption was added. Commission email is known before checkout, so the reward can be applied automatically there. A direct gallery buyer enters their email inside Stripe, so their one-time code can be entered in Checkout instead. Stripe also supports adding explanatory text to a Checkout session when we know a reward was applied. [Stripe Checkout Session API](https://docs.stripe.com/api/checkout/sessions/create)
+
+I recorded this explanation in the open KC question thread and added one follow-up: should a purchase started from a gallery inquiry auto apply the reward, since that customer’s email is already known, or use code entry like a direct gallery purchase? I left implementation pending that choice.
+
+Committed and pushed the tracker update as `dbdc62ef` (`Explain KC review reward redemption`). No code changes were made; all three repositories are clean.
