@@ -14,7 +14,7 @@ UNANSWERED
 				Decision recorded from your earlier answers: automatically apply an unused reward when a commission checkout already knows the customer email; for direct gallery purchases, let the customer enter the one-time code in Stripe Checkout because email is collected there. Mark the reward redeemed only after Stripe confirms payment.
 				- Follow Up: When a customer buys through a gallery inquiry, their email is already known. Should that checkout automatically apply an unused reward by email like a commission checkout, or keep the code-entry flow like a direct gallery purchase?
 					
-
+- is anything for this commission flow and gallery flow not implemented? Or is this app now fully functioning?
 
 ANSWERED
 - Recover Gallery Payments: Gallery orders rely on the webhook to become paid, while the existing return-page payment confirmation only handles commissions. Should I extend payment confirmation to direct gallery purchases and inquiry purchases, keeping the existing processing message until the server verifies payment? This would recover paid orders when a webhook is delayed or missed.
