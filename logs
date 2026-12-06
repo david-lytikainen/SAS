@@ -2560,3 +2560,13 @@ tokens used
 I reread all five numbered projects. Their active `1_AGENT_TODOS` sections are empty, and there are no new answers in the question files. I left your wording and the trackers unchanged, so there was nothing to commit or push.
 
 Two design questions remain open: whether gallery inquiry checkouts should auto apply review rewards, and whether existing SAS timers should keep their saved break durations or also change to 15 minutes.
+
+tokens used
+12,794,659
+The commission and gallery paths have their main features in place, but I can’t call the app fully verified without checking its live Stripe, S3, and email configuration. One agreed feature was missing: commission Checkout did not automatically apply an eligible customer’s unused 10% reward. It now applies that reward in Stripe Checkout and marks it redeemed only after payment is confirmed. Direct gallery buyers can still enter their code; auto-applying rewards to gallery inquiries remains an open question in `0_KC/0_QUESTIONS`. Stripe’s Checkout API supports applying a promotion code directly to a session. [Stripe Checkout Session API](https://docs.stripe.com/api/checkout/sessions/create)
+
+For SAS, the existing `event_timers` row stores one break duration per event. The UI can save 900 seconds there, and timer logic can use it only after the midpoint round; no per-round database field is needed. The code still starts breaks after every non-final round and caps the duration at 600 seconds. I added this explanation and asked whether you want me to implement midpoint-only breaks, using 900 seconds for new timers and leaving existing saved durations unchanged, in `1_SAS/0_QUESTIONS`.
+
+The KC UI build succeeded with one existing warning: `GalleryPreview.tsx` has an unused `slideCount` variable. The API file compiled. I did not run tests.
+
+Changes are committed and pushed to the SAS parent, KC API, and KC UI repositories. All three worktrees are clean.
