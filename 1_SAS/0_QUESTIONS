@@ -13,7 +13,8 @@ UNANSWERED
 				so can we pass a longer break duration for just the ceil(num_rounds/2) round for the DB to have for that one round from the UI?
 					Yes. The settings popup already sends `break_duration` to the API, and the existing `event_timers` row stores one break duration per event. If the long break happens only after round `ceil(num_rounds / 2)`, that event-level value applies to that one break; no per-round table or column is needed. The current timer starts a break after every non-final round, and the API currently caps the duration at 600 seconds, so the implementation would need to make the break midpoint-only and allow the agreed 900 seconds.
 					- Follow Up: Should existing event timers keep their saved break duration, with 900 seconds as the default for new timers, or should existing timers also be changed to 900 seconds?
-						
+						no i understand that we need to set the limit higher... but 
+						how do we pass the 900 for just that midpoint round,
 
 ANSWERED
 - is the event completed email the one that tells them to see their matches? this can be immediately sent?? i thought only the scheduler would send this or is _deliver_event_completed_email only sent one by one in the scheduler?
