@@ -15,6 +15,10 @@ UNANSWERED
 					- Follow Up: Should existing event timers keep their saved break duration, with 900 seconds as the default for new timers, or should existing timers also be changed to 900 seconds?
 						no i understand that we need to set the limit higher... but 
 						how do we pass the 900 for just that midpoint round,
+							- Agent answer: The UI sends `break_duration: 900` once to the event timer endpoint, which saves 900 in that event's existing `event_timers.break_duration` field. No per-round database value is passed. The timer logic checks the ended round against `ceil(final_round / 2)` and uses that saved duration only for the midpoint break. The current code does not yet make breaks midpoint-only or allow 900 seconds; it currently breaks after each non-final round and caps durations at 600 seconds.
+							- Follow Up: Should I implement midpoint-only breaks now, defaulting new event timers to 900 seconds and leaving existing saved durations unchanged?
+							
+							
 
 ANSWERED
 - is the event completed email the one that tells them to see their matches? this can be immediately sent?? i thought only the scheduler would send this or is _deliver_event_completed_email only sent one by one in the scheduler?

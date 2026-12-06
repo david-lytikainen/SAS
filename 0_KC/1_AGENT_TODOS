@@ -2,6 +2,9 @@ TODO
 -
 
 DONE
+- Commission Reward Automation
+	Applied an eligible commission customer's unused review reward automatically at Stripe Checkout.
+	The order page explains that Checkout will show the discount before payment.
 - Verify Gallery Payments
 	Added Stripe session verification to direct and inquiry gallery checkout returns.
 - Shared Order Statuses
