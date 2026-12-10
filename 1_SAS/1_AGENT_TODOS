@@ -1,5 +1,6 @@
 TODO
--
+- make className be the first directive sequentially in every single tag on sas-ui. leave ones like this unchanged
+
 DONE
 - Answer SAS Questions
 	Answered these existing questions in `0_QUESTIONS`; the original question wording is preserved below.
