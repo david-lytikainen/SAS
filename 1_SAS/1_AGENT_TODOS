@@ -1,7 +1,9 @@
 TODO
-- make className be the first directive sequentially in every single tag on sas-ui. leave ones like this unchanged
+-
 
 DONE
+- make className be the first directive sequentially in every single tag on sas-ui. leave ones like this unchanged
+	Moved `className` ahead of the other JSX props wherever it was not already first.
 - Answer SAS Questions
 	Answered these existing questions in `0_QUESTIONS`; the original question wording is preserved below.
 	- the grant access function in walkin - dangerous?
