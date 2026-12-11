@@ -1,4 +1,11 @@
 UNANSWERED
+- assuming worst case scenario things, what rate limit should I have that will never stop any user from using SAS during an event day. I am just thinking about 100ppl on the same wifi hitting SAS every 5s each with the timer polling and stuff like that, but still want it to limit attackers
+	- Agent answer: The current SAS API has no general rate limit; the previous global per-IP limiter was removed. Each active attendee's timer polls once every five seconds, so 100 attendees behind the same Wi-Fi create about 20 requests per second on average, or 1,200 per minute. Those requests can arrive in bursts of about 100 every five seconds. The timer GET also checks the signed-in user, event, and timer, so the average is roughly 60 database reads per second, with short bursts around 300 reads if all 100 polls line up.
+	
+	A single per-IP limit on all API requests is a poor fit: the event attendees share one public IP, so it could block the whole room. My starting recommendation is no shared-IP cap on authenticated timer reads. If you want a timer-specific safeguard, use a per-user limit of at least 30 reads per minute (normal use is 12/minute), with burst tolerance. Keep stronger limits on login, registration, password-reset, and other abuse-prone actions, keyed by account and IP with thresholds high enough for a room of people joining at once. A rate limit cannot guarantee nobody is ever blocked during arbitrary traffic spikes; infrastructure capacity and edge-level denial-of-service protection handle that separately.
+	
+	For example, an authenticated timer-read limit of 30/minute/user would leave about 2.5× headroom over the current five-second polling. No timer-read limit has been applied; this is a recommendation for your review.
+	
 
 - couple qs about during event:
 	1 i think its fine that each round is manually started so the EO can gauge mid event if everyone is ready, but thoughts?

@@ -1,7 +1,9 @@
 TODO
-- assuming worst case scenario things, what rate limit should I have that will never stop any user from using SAS during an event day. I am just thinking about 100ppl on the same wifi hitting SAS every 5s each with the timer polling and stuff like that, but still want it to limit attackers
+-
 
 DONE
+- assuming worst case scenario things, what rate limit should I have that will never stop any user from using SAS during an event day. I am just thinking about 100ppl on the same wifi hitting SAS every 5s each with the timer polling and stuff like that, but still want it to limit attackers
+	Added an event-day rate-limit recommendation and copied the question to `0_QUESTIONS` for your decision.
 - make className be the first directive sequentially in every single tag on sas-ui. leave ones like this unchanged
 	Moved `className` ahead of the other JSX props wherever it was not already first.
 - Answer SAS Questions
