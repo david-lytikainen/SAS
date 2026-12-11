@@ -2590,3 +2590,13 @@ Moved `className` to the first JSX prop wherever it was out of order across 22 S
 `npm run build` succeeded. It reported an existing missing-hook-dependency warning in `LandingPage.tsx` and outdated Browserslist data.
 
 Committed and pushed the UI change (`922d2b1`) and updated SAS tracker (`d66d1ad4`). Both repositories are clean.
+
+codex
+Added the rate-limit question verbatim to SAS `0_QUESTIONS` with a recommendation: 100 attendees polling every five seconds generate about 20 requests per second on average, so a shared per-IP cap could block the whole room. I recommend leaving timer reads unrestricted by shared IP and, if you want a safeguard, starting at 30 timer reads per minute per authenticated user. No limit was implemented pending your direction.
+
+Moved the TODO to DONE and pushed commit `d5a2852f`. The SAS parent repository is clean.
+tokens used
+13,229,104
+Added the rate-limit question verbatim to SAS `0_QUESTIONS` with a recommendation: 100 attendees polling every five seconds generate about 20 requests per second on average, so a shared per-IP cap could block the whole room. I recommend leaving timer reads unrestricted by shared IP and, if you want a safeguard, starting at 30 timer reads per minute per authenticated user. No limit was implemented pending your direction.
+
+Moved the TODO to DONE and pushed commit `d5a2852f`. The SAS parent repository is clean.
