@@ -2600,3 +2600,13 @@ tokens used
 Added the rate-limit question verbatim to SAS `0_QUESTIONS` with a recommendation: 100 attendees polling every five seconds generate about 20 requests per second on average, so a shared per-IP cap could block the whole room. I recommend leaving timer reads unrestricted by shared IP and, if you want a safeguard, starting at 30 timer reads per minute per authenticated user. No limit was implemented pending your direction.
 
 Moved the TODO to DONE and pushed commit `d5a2852f`. The SAS parent repository is clean.
+-.order-dialog::backdrop { background: rgb(0 0 0 / .45); }
++.order-modal .modal-content { background: var(--bg-panel); border-color: var(--line); }
+
+tokens used
+13,435,939
+Converted the shared quote and shipping editor to a responsive Bootstrap 5 modal, preserving its existing fields and save behavior. Added the admin access instructions to `FEATURES` and moved the TODO to DONE without changing its wording.
+
+`npm run build` succeeded. It reported the existing unused `slideCount` warning in `GalleryPreview.tsx`.
+
+Pushed the KC UI commit `6a9c354` and parent tracker commit `7d241d5c`. Both repositories are clean.
