@@ -1,7 +1,9 @@
 TODO
-- the quote modal can you make it a boot strap five modal?
+-
 
 DONE
+- the quote modal can you make it a boot strap five modal?
+	Converted the shared quote and shipping editor to a Bootstrap 5 modal.
 - Commission Reward Automation
 	Applied an eligible commission customer's unused review reward automatically at Stripe Checkout.
 	The order page explains that Checkout will show the discount before payment.
