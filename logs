@@ -2610,3 +2610,13 @@ Converted the shared quote and shipping editor to a responsive Bootstrap 5 modal
 `npm run build` succeeded. It reported the existing unused `slideCount` warning in `GalleryPreview.tsx`.
 
 Pushed the KC UI commit `6a9c354` and parent tracker commit `7d241d5c`. Both repositories are clean.
++	Explained that one admin modal shows quote fields for Quote and a tracking-link field for Shipped.
+ - the quote modal can you make it a boot strap five modal?
+ 	Converted the shared quote and shipping editor to a Bootstrap 5 modal.
+ - Commission Reward Automation
+
+tokens used
+13,685,359
+Clarified the KC tracker: “shared” means one admin modal handles both quoting and adding a shipping tracking link. I preserved your exact wording in QUESTIONS and DONE.
+
+Committed and pushed as `b7cd9662` (`Clarify KC quote and shipping modal`).
