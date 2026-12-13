@@ -1,7 +1,9 @@
 TODO
-- what shared quote you talking about?? shipping editor?
+-
 
 DONE
+- what shared quote you talking about?? shipping editor?
+	Explained that one admin modal shows quote fields for Quote and a tracking-link field for Shipped.
 - the quote modal can you make it a boot strap five modal?
 	Converted the shared quote and shipping editor to a Bootstrap 5 modal.
 - Commission Reward Automation

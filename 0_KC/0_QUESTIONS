@@ -1,4 +1,7 @@
 UNANSWERED
+- what shared quote you talking about?? shipping editor?
+	Agent answer: “Shared” meant one admin modal in `OrderPage.tsx` with fields that depend on the action. Clicking Quote opens the quote line-item and amount fields; clicking Shipped opens the tracking-link field. It is admin-only. Your earlier task asked for the quote modal to use Bootstrap 5, so I converted that modal; the tracker comment mentions shipping because the same modal also handles that action.
+	
 - Next most important implementation suggestion: now that review rewards can be earned and redeemed, do you want me to show a simple customer-facing note on the paid order page that makes it obvious a 10% review reward was already used on that purchase?
 	can you show in the stripe checkout page that they are using a 10% off because of their review?
 		The current Checkout setup lets customers enter their one-time review code; it does not automatically apply a reward by email. That code is linked to a coupon named “10% review reward,” and a valid code applies the 10% discount in Stripe Checkout. The existing TODO says a Checkout discount message was added, but the current session-creation code does not contain that message.
