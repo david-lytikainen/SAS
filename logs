@@ -2620,3 +2620,13 @@ tokens used
 Clarified the KC tracker: “shared” means one admin modal handles both quoting and adding a shipping tracking link. I preserved your exact wording in QUESTIONS and DONE.
 
 Committed and pushed as `b7cd9662` (`Clarify KC quote and shipping modal`).
+13,819,429
+Completed the KC TODO: the admin profile now has a **Customer Reviews** accordion with inline review details, all review-table metadata, links to the related orders, and pagination in groups of 10. The reviews API is admin-only.
+
+The UI build succeeded with one existing unused-variable warning in `GalleryPreview.tsx`; backend Python compilation succeeded. I preserved your TODO wording and updated FEATURES.
+
+Pushed all three repos:
+
+- `kc-api`: `fa2683b`
+- `kc-ui`: `46b7b08`
+- `/opt/SAS`: `382b8aa`
