@@ -1,7 +1,6 @@
 UNANSWERED
-- what shared quote you talking about?? shipping editor?
-	Agent answer: “Shared” meant one admin modal in `OrderPage.tsx` with fields that depend on the action. Clicking Quote opens the quote line-item and amount fields; clicking Shipped opens the tracking-link field. It is admin-only. Your earlier task asked for the quote modal to use Bootstrap 5, so I converted that modal; the tracker comment mentions shipping because the same modal also handles that action.
-		k
+
+ANSWERED
 - Next most important implementation suggestion: now that review rewards can be earned and redeemed, do you want me to show a simple customer-facing note on the paid order page that makes it obvious a 10% review reward was already used on that purchase?
 	can you show in the stripe checkout page that they are using a 10% off because of their review?
 		The current Checkout setup lets customers enter their one-time review code; it does not automatically apply a reward by email. That code is linked to a coupon named “10% review reward,” and a valid code applies the 10% discount in Stripe Checkout. The existing TODO says a Checkout discount message was added, but the current session-creation code does not contain that message.
@@ -16,11 +15,17 @@ UNANSWERED
 				Right now the code-entry flow is what the code does: both commission and gallery checkout allow a promotion code, but neither automatically finds a reward by email. The existing TODO’s “automatic” description does not match the current checkout code. For a commission, the customer email is already known before checkout, so we could look up and apply their unused reward automatically. For a direct gallery purchase, the email is collected inside Stripe after checkout starts, so the app cannot look up the reward first without changing the flow; the one-time code can still be entered there.
 				Decision recorded from your earlier answers: automatically apply an unused reward when a commission checkout already knows the customer email; for direct gallery purchases, let the customer enter the one-time code in Stripe Checkout because email is collected there. Mark the reward redeemed only after Stripe confirms payment.
 				- Follow Up: When a customer buys through a gallery inquiry, their email is already known. Should that checkout automatically apply an unused reward by email like a commission checkout, or keep the code-entry flow like a direct gallery purchase?
-					
+					add it to the gallery stuff if possible yea
+					Implemented: Gallery inquiry checkouts now automatically apply an unused review reward to the known email; Stripe confirms redemption after payment.
+	Resolved: Stripe Checkout shows the applied 10% reward. Commission and gallery inquiry checkouts apply eligible rewards automatically; direct gallery buyers enter their one-time code.
+
+- what shared quote you talking about?? shipping editor?
+	Agent answer: “Shared” meant one admin modal in `OrderPage.tsx` with fields that depend on the action. Clicking Quote opens the quote line-item and amount fields; clicking Shipped opens the tracking-link field. It is admin-only. Your earlier task asked for the quote modal to use Bootstrap 5, so I converted that modal; the tracker comment mentions shipping because the same modal also handles that action.
+		k
 - is anything for this commission flow and gallery flow not implemented? Or is this app now fully functioning?
 		- Agent answer: The main commission path is present: request submission, admin quote, Stripe payment, order comments, status updates, delivery confirmation, and review submission. The main gallery paths are also present: browse and buy priced art, 30-minute checkout holds, gallery inquiries, inquiry-to-purchase checkout, Stripe return confirmation, order comments, and sold-art handling. I would not call the app fully verified or guaranteed to function in production from a code review alone; Stripe, S3, email credentials and live end-to-end behavior still need deployment validation. I found one known implementation gap from your earlier direction: commission checkouts did not automatically apply a customer's unused review reward. I added that now. Direct gallery buyers still enter their reward code in Stripe Checkout; whether gallery inquiry purchases should auto-apply a reward by their known email remains the open question already listed above.
-			add it to the gallery stuff if possible yea
-ANSWERED
+		Resolved: The requested gallery inquiry reward automation is implemented.
+
 - Recover Gallery Payments: Gallery orders rely on the webhook to become paid, while the existing return-page payment confirmation only handles commissions. Should I extend payment confirmation to direct gallery purchases and inquiry purchases, keeping the existing processing message until the server verifies payment? This would recover paid orders when a webhook is delayed or missed.
 	i dont understand ELI5
 		Simple example: a customer pays Stripe for a gallery piece. Stripe sends the app a message confirming payment, but that message can arrive a little later. The customer’s browser returns to the order page first; the page checks the app once, sees no saved order yet, and shows “Order not found” even though Stripe charged them. The delayed Stripe message may create the order afterward. The proposed fix makes the return page ask the server to verify the Checkout payment with Stripe and finish saving the paid gallery order if needed, so the customer sees the order instead of a false error. It does not charge the customer again or change the price.

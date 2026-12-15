@@ -43,3 +43,4 @@
 - Automatic Commission Rewards: When a customer with an unused review reward pays a commission quote, Stripe Checkout applies the 10% reward and shows the discount before payment.
 - Bootstrap Quote Modal: In an admin order, click Quote or Shipped to open the responsive Bootstrap 5 editor.
 - Customer Reviews: Sign in to Kyra's admin profile, expand Customer Reviews, and browse review details and reward redemption metadata in pages of 10.
+- Gallery Inquiry Rewards: When a gallery inquiry customer proceeds to checkout, an unused review reward for their known email is applied automatically and shown in Stripe Checkout.

@@ -2,6 +2,8 @@ TODO
 -
 
 DONE
+- Gallery Inquiry Rewards
+	Gallery inquiry checkout now applies an eligible unused review reward automatically.
 - make an accordion on the admin profile page that shows all reviews that were left and the comment with them and all the meta-data that is available. Make it all in line and maybe paginated, don't make a separate page for each review
 	Added a paginated Customer Reviews accordion to the admin profile with each review's recorded metadata.
 - what shared quote you talking about?? shipping editor?
