@@ -2630,3 +2630,13 @@ Pushed all three repos:
 - `kc-api`: `fa2683b`
 - `kc-ui`: `46b7b08`
 - `/opt/SAS`: `382b8aa`
+**KC gallery inquiry checkout** now automatically applies an eligible unused review reward to the inquiry customer’s known email. Stripe confirms redemption after successful payment; direct gallery buyers still enter their code. I recorded the feature in [FEATURES](/opt/SAS/0_KC/FEATURES) and marked its TODO complete.
+
+I moved the clarified KC threads to ANSWERED without changing your wording. The other active design discussions remain open in SAS and CLC; the other project TODO lists are empty.
+
+Backend compilation succeeded. No UI files changed this turn, so I did not run a UI build.
+
+Pushed:
+
+- API: `4128f3b`
+- Tracker: `1a6a7866`
