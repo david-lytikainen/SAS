@@ -2670,3 +2670,13 @@ tokens used
 Added the 15 source guideline bullets to `AGENTS.md` at all ten API and UI repository roots. Moved the corrected David TODO and your clarification to DONE verbatim; the TODO section is now clear.
 
 All ten repository commits and the parent tracker commit were pushed. Two remotes had newer commits, so I rebased the guideline commits before pushing. The working tree is clean, and the SAS and CLC design questions remain open for your direction.
++	Removed the five AGENTS.md copies from numbered project parent folders; API/UI repo copies remain.
+ - copy only the coding guidelines from SAS/AGENTS.md into each projects' AGENTS.md file. Do not add anything extra only exactly those bullet points.
+ 	no, redo that. i mean to put an AGENTS.md in each api/ui git repo children inside of each project. this is so that when I am coding on those projects without this SAS parent, it will follow the same guidelines.
+ 	Added the source coding-guideline bullets to the AGENTS.md at each API and UI Git repository root.
+
+tokens used
+14,664,771
+Removed the five `AGENTS.md` copies from the numbered project parent folders. The ten API/UI repository copies remain. Moved your cleanup request to DONE without changing its wording.
+
+Committed and pushed as `6b746f47`. The working tree is clean; the unanswered SAS and CLC design questions remain open.
