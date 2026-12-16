@@ -1,8 +1,10 @@
 TODO
-- copy only the coding guidelines from SAS/AGENTS.md into each projects' AGENTS.md file. Do not add anything extra only exactly those bullet points.
-	no, redo that. i mean to put an AGENTS.md in each api/ui git repo children inside of each project. this is so that when I am coding on those projects without this SAS parent, it will follow the same guidelines.
+-
 
 DONE
+- copy only the coding guidelines from SAS/AGENTS.md into each projects' AGENTS.md file. Do not add anything extra only exactly those bullet points.
+	no, redo that. i mean to put an AGENTS.md in each api/ui git repo children inside of each project. this is so that when I am coding on those projects without this SAS parent, it will follow the same guidelines.
+	Added the source coding-guideline bullets to the AGENTS.md at each API and UI Git repository root.
 
 - Match SAS Picker
 	Use the SAS registration picker’s modal year → month → day interaction for DAVID target dates.
