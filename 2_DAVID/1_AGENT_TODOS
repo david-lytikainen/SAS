@@ -1,7 +1,9 @@
 TODO
-- copy only the coding guidelines from SAS/AGENTS.md into each projects' AGENTS.md file. Do not add anything extra only exactly those bullet points.
+-
 
 DONE
+- copy only the coding guidelines from SAS/AGENTS.md into each projects' AGENTS.md file. Do not add anything extra only exactly those bullet points.
+	Copied only the coding-guideline bullets into each numbered project's AGENTS.md.
 - Match SAS Picker
 	Use the SAS registration picker’s modal year → month → day interaction for DAVID target dates.
 	The target-date picker now uses a modal and SAS-style year, month, and day steps.
