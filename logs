@@ -2660,3 +2660,13 @@ tokens used
 Copied the 15 coding-guideline bullets into the `AGENTS.md` files for all five numbered projects, and moved David’s task to DONE without changing its wording. Verified each file matches the source bullets and the working tree is clean.
 
 Committed and pushed as `889d7b90` (`Copy coding guidelines to project roots`). The SAS and CLC design questions remain open for your direction.
++	Added the source coding-guideline bullets to the AGENTS.md at each API and UI Git repository root.
+ 
+ - Match SAS Picker
+ 	Use the SAS registration picker’s modal year → month → day interaction for DAVID target dates.
+
+tokens used
+14,545,215
+Added the 15 source guideline bullets to `AGENTS.md` at all ten API and UI repository roots. Moved the corrected David TODO and your clarification to DONE verbatim; the TODO section is now clear.
+
+All ten repository commits and the parent tracker commit were pushed. Two remotes had newer commits, so I rebased the guideline commits before pushing. The working tree is clean, and the SAS and CLC design questions remain open for your direction.
