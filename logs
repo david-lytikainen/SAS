@@ -2650,3 +2650,13 @@ tokens used
 I reviewed `CONTEXT`, `0_QUESTIONS`, and `1_AGENT_TODOS` for all five numbered project directories. Every `TODO` section is empty, and the project trackers show no new answers to act on. I left your wording and the open threads unchanged; no repository files changed, so there was nothing to commit or push.
 
 The design questions still awaiting your direction are the SAS rate-limit and midpoint-break choices, and the CLC payment-retry behavior, inactive-item checkout UX, and order-page privacy.
++- always NPM run build for UI after making changes
++- make all date, pickers first have you pick the year, then have you pick the month, then have you pick the day (there is one in sas-ui)
++- New apps should follow the same stack and coding style as the existing DAVID and KC apps.
++- always put the className as the first directive in every tag
+
+tokens used
+14,428,306
+Copied the 15 coding-guideline bullets into the `AGENTS.md` files for all five numbered projects, and moved David’s task to DONE without changing its wording. Verified each file matches the source bullets and the working tree is clean.
+
+Committed and pushed as `889d7b90` (`Copy coding guidelines to project roots`). The SAS and CLC design questions remain open for your direction.
