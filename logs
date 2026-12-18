@@ -2680,3 +2680,13 @@ tokens used
 Removed the five `AGENTS.md` copies from the numbered project parent folders. The ten API/UI repository copies remain. Moved your cleanup request to DONE without changing its wording.
 
 Committed and pushed as `6b746f47`. The working tree is clean; the unanswered SAS and CLC design questions remain open.
++	Confirmed reviews already store the rating as an integer; star labels are display-only.
+ - Gallery Inquiry Rewards
+ 	Gallery inquiry checkout now applies an eligible unused review reward automatically.
+ - make an accordion on the admin profile page that shows all reviews that were left and the comment with them and all the meta-data that is available. Make it all in line and maybe paginated, don't make a separate page for each review
+
+tokens used
+14,789,891
+The KC review rating is already stored as an integer; “star/stars” is only display and accessibility text. I recorded that and moved the TODO to DONE without changing your wording or code.
+
+Committed and pushed as `ec00e447`. The SAS and CLC design questions remain open.
