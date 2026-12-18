@@ -1,7 +1,9 @@
 TODO
-- for the review with stars, i dont like how i think you appended "star" or "stars" to the string in the db. i would MUCH rather just store the raw number if possible. this should remove code and make it simpler
+-
 
 DONE
+- for the review with stars, i dont like how i think you appended "star" or "stars" to the string in the db. i would MUCH rather just store the raw number if possible. this should remove code and make it simpler
+	Confirmed reviews already store the rating as an integer; star labels are display-only.
 - Gallery Inquiry Rewards
 	Gallery inquiry checkout now applies an eligible unused review reward automatically.
 - make an accordion on the admin profile page that shows all reviews that were left and the comment with them and all the meta-data that is available. Make it all in line and maybe paginated, don't make a separate page for each review
