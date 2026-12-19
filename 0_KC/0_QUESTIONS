@@ -2,7 +2,7 @@ UNANSWERED
 - when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
 	- Agent answer: Currently, direct gallery checkout creates a `gallery_orders` row before sending the buyer to Stripe. It remains unpaid if checkout is abandoned, and is marked paid after Stripe confirms payment. I understand you want the order row created only after successful payment.
 	- Follow Up: Should this apply to both direct Buy Now and purchases started from a gallery inquiry? I recommend creating `gallery_orders` only after Stripe confirms payment for both flows, while keeping the existing 30-minute hold in `gallery_items` and using Stripe’s checkout session ID for the return flow. Is that the behavior you want?
-
+		yes, is there any downsides to only creating the order once the payment is confirmed? was this for the potential case where stripe doesnt hit the webhook or something? if no downsides, yes I want this it is weird to create a new row in All Orders every time Buy Now is pressed because if they dont buy it then no reason really
 	
 
 ANSWERED
