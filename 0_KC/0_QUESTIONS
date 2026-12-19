@@ -5,7 +5,7 @@ UNANSWERED
 		yes, is there any downsides to only creating the order once the payment is confirmed? was this for the potential case where stripe doesnt hit the webhook or something? if no downsides, yes I want this it is weird to create a new row in All Orders every time Buy Now is pressed because if they dont buy it then no reason really
 		- Agent answer: Yes, webhook reliability is the main tradeoff. Stripe retries failed live webhook deliveries for up to three days with backoff, and recommends using the webhook for fulfillment rather than relying only on the return page. The app can create the order idempotently from the verified paid session in both the webhook and the return-confirmation route. The remaining edge case is that if the customer never returns and every webhook delivery fails, the payment can succeed without an order row until someone manually retries or reconciles it. The current webhook also returns success when it cannot find a pre-created order, so that handler must change along with order creation.
 		- Follow Up: Should I proceed with creating gallery orders only after confirmed payment for both checkout flows, using the webhook and return-confirmation route as idempotent recovery, and rely on Stripe Dashboard retry/reconciliation if every delivery fails? Or would you like an additional automatic reconciliation mechanism for that rare case?
-	
+			proceed
 
 ANSWERED
 - Next most important implementation suggestion: now that review rewards can be earned and redeemed, do you want me to show a simple customer-facing note on the paid order page that makes it obvious a 10% review reward was already used on that purchase?
