@@ -2690,3 +2690,13 @@ tokens used
 The KC review rating is already stored as an integer; “star/stars” is only display and accessibility text. I recorded that and moved the TODO to DONE without changing your wording or code.
 
 Committed and pushed as `ec00e447`. The SAS and CLC design questions remain open.
++	
+ 
+ ANSWERED
+ - Next most important implementation suggestion: now that review rewards can be earned and redeemed, do you want me to show a simple customer-facing note on the paid order page that makes it obvious a 10% review reward was already used on that purchase?
+
+tokens used
+14,934,656
+The current Buy Now flow creates a `gallery_orders` row before Stripe checkout and marks it paid only after Stripe confirms payment. I added your original question verbatim to KC’s `0_QUESTIONS` and asked whether creating orders only after payment should also apply to purchases started from gallery inquiries. I left the code unchanged pending your direction on that scope.
+
+Committed and pushed as `4c9611e4`. The working tree is clean.
