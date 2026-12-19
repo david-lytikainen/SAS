@@ -2700,3 +2700,13 @@ tokens used
 The current Buy Now flow creates a `gallery_orders` row before Stripe checkout and marks it paid only after Stripe confirms payment. I added your original question verbatim to KC’s `0_QUESTIONS` and asked whether creating orders only after payment should also apply to purchases started from gallery inquiries. I left the code unchanged pending your direction on that scope.
 
 Committed and pushed as `4c9611e4`. The working tree is clean.
+ 
+ ANSWERED
+
+tokens used
+14,980,106
+Yes, webhook reliability was one reason for creating the unpaid row. Stripe retries failed live webhook deliveries for up to three days, and its guidance recommends using webhooks for fulfillment. The current KC webhook assumes the order row already exists, so that handler—and the return confirmation path—would need to create the order from a verified paid session. [Stripe webhook delivery docs](https://docs.stripe.com/webhooks), [Checkout fulfillment guidance](https://docs.stripe.com/payments/existing-customers?platform=web&ui=stripe-hosted)
+
+The remaining risk is that a customer pays, never returns to the site, and all webhook retries fail; the app would have no order row until someone manually retries or reconciles the payment. I recorded this in KC’s `0_QUESTIONS` and left the code unchanged.
+
+Would webhook and return-page recovery, with manual Stripe Dashboard retry for that rare failure, be enough—or do you want an automatic reconciliation scan too? The tracker update is pushed as `cce0928f`.
