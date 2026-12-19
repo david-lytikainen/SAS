@@ -1,7 +1,9 @@
 TODO
-- when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
+-
 
 DONE
+- when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
+	Both gallery checkout paths now create the order only after Stripe confirms payment.
 - for the review with stars, i dont like how i think you appended "star" or "stars" to the string in the db. i would MUCH rather just store the raw number if possible. this should remove code and make it simpler
 	Confirmed reviews already store the rating as an integer; star labels are display-only.
 - Gallery Inquiry Rewards

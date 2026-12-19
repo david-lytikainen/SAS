@@ -44,3 +44,4 @@
 - Bootstrap Quote Modal: In an admin order, click Quote or Shipped to open the responsive Bootstrap 5 editor.
 - Customer Reviews: Sign in to Kyra's admin profile, expand Customer Reviews, and browse review details and reward redemption metadata in pages of 10.
 - Gallery Inquiry Rewards: When a gallery inquiry customer proceeds to checkout, an unused review reward for their known email is applied automatically and shown in Stripe Checkout.
+- Paid Gallery Orders: Buy Now and gallery inquiry purchases appear in All Orders only after Stripe confirms payment; the order page also verifies paid sessions when the customer returns.
