@@ -2710,3 +2710,13 @@ Yes, webhook reliability was one reason for creating the unpaid row. Stripe retr
 The remaining risk is that a customer pays, never returns to the site, and all webhook retries fail; the app would have no order row until someone manually retries or reconciles the payment. I recorded this in KC’s `0_QUESTIONS` and left the code unchanged.
 
 Would webhook and return-page recovery, with manual Stripe Dashboard retry for that rare failure, be enough—or do you want an automatic reconciliation scan too? The tracker update is pushed as `cce0928f`.
+15,128,743
+Gallery orders are now created only after Stripe confirms payment, for both Buy Now and gallery inquiry purchases. The webhook and return page share an idempotent recovery path; the 30-minute artwork hold remains in place. If the webhook and return flow both fail, recovery still relies on Stripe Dashboard retry or reconciliation, as agreed.
+
+I moved your answered question to `ANSWERED` and preserved your wording in the completed TODO.
+
+- API changes: [routes.py](/opt/SAS/0_KC/kc-api/app/routes.py:316)
+- Return-page confirmation state: [OrderPage.tsx](/opt/SAS/0_KC/kc-ui/src/components/OrderPage.tsx:392)
+- Feature access notes: [FEATURES](/opt/SAS/0_KC/FEATURES:47)
+
+Verification: API compilation and `npm run build` succeeded. The build still reports unused-variable warnings in existing UI code. All three touched repositories were committed and pushed; their working trees are clean.
