@@ -2770,3 +2770,13 @@ Analyzed and recorded the four simulations in [1_AGENT_TODOS](/opt/SAS/1_SAS/1_A
 Some replay totals differed slightly from the recorded runs. I added a question asking whether you want me to investigate deterministic, better-balanced matching before changing the algorithm. Your acceptance of the 15-round shortfall is now recorded under **ANSWERED**.
 
 Committed and pushed as `6e75cba2` (`Analyze SAS simulation date counts`). The workspace is clean.
+
+**Verification:** `npm run build` succeeded with existing lint warnings in unrelated components; API syntax compilation succeeded. I did not run tests.
+
+Committed and pushed all touched repositories:
+
+- `kc-api`: `542a144`
+- `kc-ui`: `ceff72c`
+- SAS tracker: `ea9506e8`
+
+I left the unanswered SAS timer-break and matcher-design questions open.
