@@ -2760,3 +2760,13 @@ I replayed the same randomized 15M/15F sample in the disposable database. There 
 The shortfall is real, but whether it’s an error depends on the expected behavior: the API returned success and saved a 14-round event even though 15 rounds were requested. I recorded the exact ages and result in [0_QUESTIONS](/opt/SAS/1_SAS/0_QUESTIONS) and [1_AGENT_TODOS](/opt/SAS/1_SAS/1_AGENT_TODOS). The design choice remains open: reject partial schedules, or accept them and clearly show the actual round count.
 
 No application code or configured database was changed. The disposable database is stopped. Committed and pushed as `1b26337e` (`Explain SAS schedule shortfall`).
+Analyzed and recorded the four simulations in [1_AGENT_TODOS](/opt/SAS/1_SAS/1_AGENT_TODOS).
+
+- **50M/50F:** The 13.94 average follows from 697 pairings. A replay of the saved participants made 690 pairs and left eligible links unused, pointing to greedy assignment and ordering effects.
+- **10M/20F:** The averages and medians match the 117 total pairings. Each of the four women with four dates had exactly four eligible men, so that minimum was a hard limit.
+- **40M/70F:** The group ratio explains the 8.56 and 14.97 averages; 14.97 is Python’s rounding of 14.975. The replay left eligible links unused, so the female minimum of eight also reflects greedy assignment.
+- **40M/25F:** The group ratio explains the 14.88 and 9.30 averages. The women with 14 dates had eligible men remaining, so their minimum also reflects assignment order.
+
+Some replay totals differed slightly from the recorded runs. I added a question asking whether you want me to investigate deterministic, better-balanced matching before changing the algorithm. Your acceptance of the 15-round shortfall is now recorded under **ANSWERED**.
+
+Committed and pushed as `6e75cba2` (`Analyze SAS simulation date counts`). The workspace is clean.
