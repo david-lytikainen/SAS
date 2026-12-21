@@ -1,11 +1,4 @@
 UNANSWERED
-- Schedule Round Shortfall: One randomized 15M/15F run requested 15 rounds but the API returned success after generating 14; a separate randomized sample generated all 15. Should schedule generation reject a partial schedule, or allow it and clearly report the actual round count to the organizer?
-	look for yourself at the run or try to re simulate it - help me understand the exact case of why this happens and if it is an actual error - it may be that there were no more potential dates for anyone.
-		- Agent answer: I replayed the same 15M/15F sample in the disposable database. The 15 men were ages 19, 19, 21, 25, 30, 30, 31, 32, 33, 33, 34, 34, 34, 34, 34; the 15 women were ages 19, 20, 20, 20, 20, 23, 25, 28, 29, 30, 30, 33, 33, 34, 35. The matcher allows an age difference up to 7 after widening its initial range. Only 127 of the 225 possible male-female pairs met that limit. It assigned all 127 over rounds 1–14; no eligible pair remained for round 15. So this sample did not run out because the greedy loop missed a remaining compatible pair; it ran out of age-eligible pairs. The event and timer were set to 14 rounds, while the generate-schedule endpoint still returned HTTP 200 with “Event schedule generated.” The shortfall is real; whether that success response is acceptable depends on whether your event must guarantee the requested round count.
-			since it was because there was no eligible pairs, that is OK
-			do one more thing for me: in the agent to do with the four different simulations:
-				for each number recorded that seemed a little off (min, mean, or median) - 
-					look at the exact cases and find out the reason for why those numbers looked off - for example why a female only had four dates
 - assuming worst case scenario things, what rate limit should I have that will never stop any user from using SAS during an event day. I am just thinking about 100ppl on the same wifi hitting SAS every 5s each with the timer polling and stuff like that, but still want it to limit attackers
 	- Agent answer: The current SAS API has no general rate limit; the previous global per-IP limiter was removed. Each active attendee's timer polls once every five seconds, so 100 attendees behind the same Wi-Fi create about 20 requests per second on average, or 1,200 per minute. Those requests can arrive in bursts of about 100 every five seconds. The timer GET also checks the signed-in user, event, and timer, so the average is roughly 60 database reads per second, with short bursts around 300 reads if all 100 polls line up.
 	
@@ -35,6 +28,20 @@ UNANSWERED
 							
 
 ANSWERED
+- Schedule Round Shortfall: One randomized 15M/15F run requested 15 rounds but the API returned success after generating 14; a separate randomized sample generated all 15. Should schedule generation reject a partial schedule, or allow it and clearly report the actual round count to the organizer?
+	look for yourself at the run or try to re simulate it - help me understand the exact case of why this happens and if it is an actual error - it may be that there were no more potential dates for anyone.
+		- Agent answer: I replayed the same 15M/15F sample in the disposable database. The 15 men were ages 19, 19, 21, 25, 30, 30, 31, 32, 33, 33, 34, 34, 34, 34, 34; the 15 women were ages 19, 20, 20, 20, 20, 23, 25, 28, 29, 30, 30, 33, 33, 34, 35. The matcher allows an age difference up to 7 after widening its initial range. Only 127 of the 225 possible male-female pairs met that limit. It assigned all 127 over rounds 1–14; no eligible pair remained for round 15. So this sample did not run out because the greedy loop missed a remaining compatible pair; it ran out of age-eligible pairs. The event and timer were set to 14 rounds, while the generate-schedule endpoint still returned HTTP 200 with “Event schedule generated.” The shortfall is real; whether that success response is acceptable depends on whether your event must guarantee the requested round count.
+			since it was because there was no eligible pairs, that is OK
+			do one more thing for me: in the agent to do with the four different simulations:
+				for each number recorded that seemed a little off (min, mean, or median) - 
+					look at the exact cases and find out the reason for why those numbers looked off - for example why a female only had four dates
+			- Agent answer: I traced the four saved runs and replayed the same participants in the disposable database. The four per-run explanations are recorded directly under their regression results in `1_AGENT_TODOS`. In brief: the 10M/20F minimum of four was a hard age-eligible pool of four men; the averages and medians mostly follow the unequal group sizes; in the larger cases, some attendees remained below 15 despite unused eligible links because the greedy matcher pairs in iteration order. Replays also differed slightly from the saved 50M/50F, 40F/70M, and 40M/25F totals, consistent with the current matcher relying on database iteration order and lacking a stable final tie-break. No application code was changed.
+
+
+- Greedy Matcher Fairness: The four-run review found some attendees with eligible partners left unused after the current greedy schedule. Do you want me to investigate a more deterministic, better-balanced matching approach, knowing it may change existing pairing outcomes?
+	
+
+
 - is the event completed email the one that tells them to see their matches? this can be immediately sent?? i thought only the scheduler would send this or is _deliver_event_completed_email only sent one by one in the scheduler?
 	Yes, it tells each attendee to visit Saved & Single to see whether they have matches. Event completion queues one email job per attendee; the scheduler processes queued jobs about once a minute, so it is not sent immediately.
 		so they are sent in 2 paths? 
