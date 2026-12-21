@@ -1,10 +1,11 @@
 UNANSWERED
+
+ANSWERED
 - is there any use to the confirmed delivery for the client? I don't really understand the operational significance of having them do this.
 	- Agent answer: It records that the customer says they received the package and shows Kyra a green checkmark in All Orders. It does not change the Delivered status or trigger another email; the review email is sent when Kyra marks the order Delivered. So today its only operational value is a visible customer receipt acknowledgment.
 	- Follow Up: Do you want to keep this as a simple receipt acknowledgment/checkmark, or remove the customer confirmation step?
 		remove it entirely and all code associated with it on the front end and in the back end
 
-ANSWERED
 - when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
 	- Agent answer: Currently, direct gallery checkout creates a `gallery_orders` row before sending the buyer to Stripe. It remains unpaid if checkout is abandoned, and is marked paid after Stripe confirms payment. I understand you want the order row created only after successful payment.
 	- Follow Up: Should this apply to both direct Buy Now and purchases started from a gallery inquiry? I recommend creating `gallery_orders` only after Stripe confirms payment for both flows, while keeping the existing 30-minute hold in `gallery_items` and using Stripe’s checkout session ID for the return flow. Is that the behavior you want?
