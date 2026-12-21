@@ -1,5 +1,20 @@
 TODO
--
+- in a separate environment (i want no code changes or any db updates) are you able to run the entite process from sign up -> check in (with walk in) -> generate pairings -> going through 15 rounds (some letting timer expire some skipping) -> having the attendee select yes/no for each pairing -> seeing the results of people who matches to confirm
+	as a full regression test to try to find any bugs? 
+	do this 5 times with the following parameters: 
+		50 males 50 females (randomized ages for each ranging from 19-35)
+		10 males 20 females (randomized ages for each ranging from 19-35)
+		70 females 40 males (randomized ages for each ranging from 19-35)
+		40 males 25 females (randomized ages for each ranging from 19-35)
+		15 females 15 males (randomized ages for each ranging from 19-35)
+	for each test set, log the following (just put it under the above sets i layed out in my comment this can be an exception to you not editing my comments)
+		1 min (along with the age of the min), avg, median number of dates for females
+		2 min (along with the age of the min), avg, median number of dates for males
+	the logging and the functionality of the code are the two main things i want to see. below, tell me any problems/exceptions/errors 
+	make sure the timer works correctly with no kinks
+	make sure the matching works correctly
+	make sure the matcher.py works as expected
+		
 
 DONE
 - assuming worst case scenario things, what rate limit should I have that will never stop any user from using SAS during an event day. I am just thinking about 100ppl on the same wifi hitting SAS every 5s each with the timer polling and stuff like that, but still want it to limit attackers
