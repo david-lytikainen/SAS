@@ -1,7 +1,9 @@
 TODO 
-- is there any use to the confirmed delivery for the client? I don't really understand the operational significance of having them do this.
+-
 
 DONE
+- is there any use to the confirmed delivery for the client? I don't really understand the operational significance of having them do this.
+	Explained that it records customer-reported receipt and shows an All Orders checkmark; it triggers no other workflow action. Asked whether to keep or remove it.
 - for the gallery preview, below it put a like bar with left and right arrows to be able to basically flip through the carousel basically and make it wraparound. It doesn't have to have crazy animations or anything it can be simple code. Use font awesome and boot strap five
 	Added Bootstrap previous/next controls below the preview; navigation wraps around.
 - when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
