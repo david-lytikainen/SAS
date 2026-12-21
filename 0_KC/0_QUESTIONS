@@ -2,7 +2,7 @@ UNANSWERED
 - is there any use to the confirmed delivery for the client? I don't really understand the operational significance of having them do this.
 	- Agent answer: It records that the customer says they received the package and shows Kyra a green checkmark in All Orders. It does not change the Delivered status or trigger another email; the review email is sent when Kyra marks the order Delivered. So today its only operational value is a visible customer receipt acknowledgment.
 	- Follow Up: Do you want to keep this as a simple receipt acknowledgment/checkmark, or remove the customer confirmation step?
-	
+		remove it entirely and all code associated with it on the front end and in the back end
 
 ANSWERED
 - when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
