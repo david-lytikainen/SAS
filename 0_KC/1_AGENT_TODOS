@@ -1,5 +1,5 @@
-TODO
--
+TODO 
+- for the gallery preview, below it put a like bar with left and right arrows to be able to basically flip through the carousel basically and make it wraparound. It doesn't have to have crazy animations or anything it can be simple code. Use font awesome and boot strap five
 
 DONE
 - when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
