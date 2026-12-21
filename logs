@@ -2740,3 +2740,13 @@ The delivery-confirmation step only records that the customer says they received
 I preserved your question in the trackers and added a follow-up asking whether you want to keep the checkmark or remove the customer confirmation step. I left the implementation unchanged pending your direction. The SAS midpoint-break question is also still awaiting your reply.
 
 Committed and pushed the tracker updates; the parent repository is clean.
+Committed and pushed as `b49bfbbf` (`Record SAS regression results`). The root repository and both SAS subrepositories are clean.
+tokens used
+15,814,304
+Ran the five requested flows against disposable PostgreSQL databases. No project code or configured database was changed. Account signup, walk-in authorization, registration, check-in, schedule generation, timer controls, yes/no submissions, and match result flags were exercised. Payment confirmation was simulated locally; Stripe and outbound email were not contacted.
+
+Four runs generated all 15 rounds. In one randomized 15M/15F run, schedule generation returned success after producing only 14 rounds. A separate randomized 15M/15F run produced all 15, so the shortfall appears to depend on the sampled ages. Timer progression and returned match flags worked in the runs, including the 14-round case; result flags matched stored mutual matches.
+
+Results are recorded beneath each scenario in [1_AGENT_TODOS](/opt/SAS/1_SAS/1_AGENT_TODOS). I added an unanswered design question in [0_QUESTIONS](/opt/SAS/1_SAS/0_QUESTIONS): should SAS reject partial schedules or accept them while clearly reporting the actual round count?
+
+Committed and pushed as `b49bfbbf` (`Record SAS regression results`). The root repository and both SAS subrepositories are clean.
