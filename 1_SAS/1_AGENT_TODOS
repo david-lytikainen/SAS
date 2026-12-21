@@ -15,6 +15,7 @@ DONE
 			Regression: 15/15 rounds; 25 tables; female dates min 14 (ages 19, 22, 35), avg 14.88, median 15; male dates min 9 (ages 19, 20×2, 21×3, 22, 24×2, 25×4, 26, 27×5, 29, 30, 33, 34×3, 35×3), avg 9.30, median 9. 372 pairings, 96 mutual matches; 744 yes/no responses; timer completed with 5 expiries and 10 skips; result flags consistent.
 		15 females 15 males (randomized ages for each ranging from 19-35)
 			Regression: requested 15 rounds, generated 14 and API returned success; 15 tables. Female dates min 4 (ages 19, 20×4), avg 8.47, median 11; male dates min 7 (age 19×2), avg 8.47, median 8. 127 pairings; after 254 yes/no responses, 26 mutual matches; timer completed all 14 generated rounds with 5 expiries and 9 skips; API result flags matched stored mutual matches. A separate extra 15M/15F randomized sample generated all 15 rounds (165 pairings, 47 mutual matches), so this shortfall depends on the sampled ages.
+			Exact replay: 127 of 225 possible pairs were age-eligible at the matcher’s 7-year maximum; all 127 were assigned by round 14, leaving zero eligible pairs for round 15. The API still returned HTTP 200 and stored 14 as the event and timer round count.
 	for each test set, log the following (just put it under the above sets i layed out in my comment this can be an exception to you not editing my comments)
 		1 min (along with the age of the min), avg, median number of dates for females
 		2 min (along with the age of the min), avg, median number of dates for males
