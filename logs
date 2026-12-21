@@ -2750,3 +2750,13 @@ Four runs generated all 15 rounds. In one randomized 15M/15F run, schedule gener
 Results are recorded beneath each scenario in [1_AGENT_TODOS](/opt/SAS/1_SAS/1_AGENT_TODOS). I added an unanswered design question in [0_QUESTIONS](/opt/SAS/1_SAS/0_QUESTIONS): should SAS reject partial schedules or accept them while clearly reporting the actual round count?
 
 Committed and pushed as `b49bfbbf` (`Record SAS regression results`). The root repository and both SAS subrepositories are clean.
+The shortfall is real, but whether it’s an error depends on the expected behavior: the API returned success and saved a 14-round event even though 15 rounds were requested. I recorded the exact ages and result in [0_QUESTIONS](/opt/SAS/1_SAS/0_QUESTIONS) and [1_AGENT_TODOS](/opt/SAS/1_SAS/1_AGENT_TODOS). The design choice remains open: reject partial schedules, or accept them and clearly show the actual round count.
+
+No application code or configured database was changed. The disposable database is stopped. Committed and pushed as `1b26337e` (`Explain SAS schedule shortfall`).
+tokens used
+15,844,911
+I replayed the same randomized 15M/15F sample in the disposable database. There were 225 possible male/female pairs, but only 127 were within the matcher’s expanded maximum age gap of 7 years. The matcher scheduled all 127 across rounds 1–14; none remained for round 15. So it did not miss a compatible pair in that sample.
+
+The shortfall is real, but whether it’s an error depends on the expected behavior: the API returned success and saved a 14-round event even though 15 rounds were requested. I recorded the exact ages and result in [0_QUESTIONS](/opt/SAS/1_SAS/0_QUESTIONS) and [1_AGENT_TODOS](/opt/SAS/1_SAS/1_AGENT_TODOS). The design choice remains open: reject partial schedules, or accept them and clearly show the actual round count.
+
+No application code or configured database was changed. The disposable database is stopped. Committed and pushed as `1b26337e` (`Explain SAS schedule shortfall`).
