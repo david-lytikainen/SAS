@@ -1,5 +1,5 @@
 TODO 
--
+- is there any use to the confirmed delivery for the client? I don't really understand the operational significance of having them do this.
 
 DONE
 - for the gallery preview, below it put a like bar with left and right arrows to be able to basically flip through the carousel basically and make it wraparound. It doesn't have to have crazy animations or anything it can be simple code. Use font awesome and boot strap five
