@@ -45,3 +45,4 @@
 - Customer Reviews: Sign in to Kyra's admin profile, expand Customer Reviews, and browse review details and reward redemption metadata in pages of 10.
 - Gallery Inquiry Rewards: When a gallery inquiry customer proceeds to checkout, an unused review reward for their known email is applied automatically and shown in Stripe Checkout.
 - Paid Gallery Orders: Buy Now and gallery inquiry purchases appear in All Orders only after Stripe confirms payment; the order page also verifies paid sessions when the customer returns.
+- Gallery Preview Navigation: On Kyra's profile page, use the left and right arrow controls below the gallery preview to browse item groups; the controls wrap from the last group to the first.
