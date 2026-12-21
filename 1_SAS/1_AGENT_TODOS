@@ -1,12 +1,20 @@
 TODO
+-
+
+DONE
 - in a separate environment (i want no code changes or any db updates) are you able to run the entite process from sign up -> check in (with walk in) -> generate pairings -> going through 15 rounds (some letting timer expire some skipping) -> having the attendee select yes/no for each pairing -> seeing the results of people who matches to confirm
 	as a full regression test to try to find any bugs? 
 	do this 5 times with the following parameters: 
 		50 males 50 females (randomized ages for each ranging from 19-35)
+			Regression: 15/15 rounds; 50 tables; female dates min 13 (ages 27, 29, 30, 32×5, 33, 34×2, 35×4), avg 13.94, median 14; male dates min 13 (ages 21×5, 22, 23, 24×4, 26×3, 27), avg 13.94, median 14. 697 pairings, 198 mutual matches; 1,394 yes/no responses; timer completed with 5 expiries and 10 skips; result flags consistent.
 		10 males 20 females (randomized ages for each ranging from 19-35)
+			Regression: 15/15 rounds; 10 tables; female dates min 4 (ages 33, 34, 35×2), avg 5.85, median 6; male dates min 8 (age 35), avg 11.70, median 12. 117 pairings, 32 mutual matches; 234 yes/no responses; timer completed with 5 expiries and 10 skips; result flags consistent.
 		70 females 40 males (randomized ages for each ranging from 19-35)
+			Regression: 15/15 rounds; 40 tables; female dates min 8 (ages 19×4, 20×2, 21, 22×2, 23×4, 24×3, 25×5, 26×3, 28×2, 29×2, 32×3, 35), avg 8.56, median 9; male dates min 14 (age 35), avg 14.97, median 15. 599 pairings, 151 mutual matches; 1,198 yes/no responses; timer completed with 5 expiries and 10 skips; result flags consistent.
 		40 males 25 females (randomized ages for each ranging from 19-35)
+			Regression: 15/15 rounds; 25 tables; female dates min 14 (ages 19, 22, 35), avg 14.88, median 15; male dates min 9 (ages 19, 20×2, 21×3, 22, 24×2, 25×4, 26, 27×5, 29, 30, 33, 34×3, 35×3), avg 9.30, median 9. 372 pairings, 96 mutual matches; 744 yes/no responses; timer completed with 5 expiries and 10 skips; result flags consistent.
 		15 females 15 males (randomized ages for each ranging from 19-35)
+			Regression: requested 15 rounds, generated 14 and API returned success; 15 tables. Female dates min 4 (ages 19, 20×4), avg 8.47, median 11; male dates min 7 (age 19×2), avg 8.47, median 8. 127 pairings; after 254 yes/no responses, 26 mutual matches; timer completed all 14 generated rounds with 5 expiries and 9 skips; API result flags matched stored mutual matches. A separate extra 15M/15F randomized sample generated all 15 rounds (165 pairings, 47 mutual matches), so this shortfall depends on the sampled ages.
 	for each test set, log the following (just put it under the above sets i layed out in my comment this can be an exception to you not editing my comments)
 		1 min (along with the age of the min), avg, median number of dates for females
 		2 min (along with the age of the min), avg, median number of dates for males
@@ -15,8 +23,8 @@ TODO
 	make sure the matching works correctly
 	make sure the matcher.py works as expected
 		
+	Regression run completed in disposable local PostgreSQL databases; no project code or configured/existing database was changed. Signup, registration, walk-in authorization, check-in, schedule/result endpoints, yes/no submission, and timer endpoints completed. Payment confirmation was simulated locally and outbound email/Stripe services were not contacted. One randomized 15M/15F sample exposed the partial-round success recorded above.
 
-DONE
 - assuming worst case scenario things, what rate limit should I have that will never stop any user from using SAS during an event day. I am just thinking about 100ppl on the same wifi hitting SAS every 5s each with the timer polling and stuff like that, but still want it to limit attackers
 	Added an event-day rate-limit recommendation and copied the question to `0_QUESTIONS` for your decision.
 - make className be the first directive sequentially in every single tag on sas-ui. leave ones like this unchanged
