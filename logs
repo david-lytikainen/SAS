@@ -2730,3 +2730,13 @@ Completed the new KC gallery preview TODO. The preview now shows Bootstrap arrow
 - [FEATURES](/opt/SAS/0_KC/FEATURES:48)
 
 I left the unanswered SAS and CLC questions in place for your direction.
+ 	Added Bootstrap previous/next controls below the preview; navigation wraps around.
+ - when someone clicks buy now does it create a gallery order automatically or only if they actually pay? I want it to be only if they actaully pay
+
+tokens used
+15,453,258
+The delivery-confirmation step only records that the customer says they received the package and shows Kyra a checkmark in **All Orders**. It does not change the order status or trigger another email; the review email is sent when Kyra marks it Delivered.
+
+I preserved your question in the trackers and added a follow-up asking whether you want to keep the checkmark or remove the customer confirmation step. I left the implementation unchanged pending your direction. The SAS midpoint-break question is also still awaiting your reply.
+
+Committed and pushed the tracker updates; the parent repository is clean.
