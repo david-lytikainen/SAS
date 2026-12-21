@@ -2720,3 +2720,13 @@ I moved your answered question to `ANSWERED` and preserved your wording in the c
 - Feature access notes: [FEATURES](/opt/SAS/0_KC/FEATURES:47)
 
 Verification: API compilation and `npm run build` succeeded. The build still reports unused-variable warnings in existing UI code. All three touched repositories were committed and pushed; their working trees are clean.
+tokens used
+15,283,770
+Completed the new KC gallery preview TODO. The preview now shows Bootstrap arrow controls with Font Awesome icons beneath the items when there are multiple groups; the arrows wrap around. I preserved your TODO wording and added the feature access note.
+
+`npm run build` succeeded. Remaining warnings are in other UI components. The changes were committed and pushed to the KC UI and parent repositories; both working trees are clean.
+
+- [GalleryPreview.tsx](/opt/SAS/0_KC/kc-ui/src/components/GalleryPreview.tsx:194)
+- [FEATURES](/opt/SAS/0_KC/FEATURES:48)
+
+I left the unanswered SAS and CLC questions in place for your direction.
