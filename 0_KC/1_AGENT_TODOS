@@ -1,6 +1,5 @@
 TODO
--
-
+- I don't think HEIC works for either admin upload for creating a gallery item or for customers doing a commission request. This is necessary because most people will be doing it from their iPhones right? Will it work? dont code just check maybe in an isolated environment.
 DONE
 - Remove Receipt Confirmation
 	Removed the customer acknowledgment UI, API route, response/model fields, admin indicator, and database columns.
