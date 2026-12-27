@@ -2780,3 +2780,13 @@ Committed and pushed all touched repositories:
 - SAS tracker: `ea9506e8`
 
 I left the unanswered SAS timer-break and matcher-design questions open.
+
+tokens used
+16,474,765
+HEIC upload works for both requested paths. I checked a synthetic HEIC in a temporary Python environment:
+
+- Gallery uploads accept it, but the AVIF converter can’t decode HEIC, so it stores the original.
+- Commission uploads store the HEIC unchanged.
+- Safari 17+ supports displaying HEIC; other browsers may not.
+
+I moved the original todo to DONE and recorded the result in [0_KC/1_AGENT_TODOS](/opt/SAS/0_KC/1_AGENT_TODOS). No application code changed. Committed and pushed as `1a048630`.
