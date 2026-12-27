@@ -1,6 +1,9 @@
 TODO
-- I don't think HEIC works for either admin upload for creating a gallery item or for customers doing a commission request. This is necessary because most people will be doing it from their iPhones right? Will it work? dont code just check maybe in an isolated environment.
+-
 DONE
+- I don't think HEIC works for either admin upload for creating a gallery item or for customers doing a commission request. This is necessary because most people will be doing it from their iPhones right? Will it work? dont code just check maybe in an isolated environment.
+	Confirmed with a synthetic HEIC in a temporary Python environment: both paths accept/store the image, but the gallery AVIF converter falls back to the original because the backend has no HEIC decoder. Safari 17+ can display HEIC; other browsers may not.
+
 - Remove Receipt Confirmation
 	Removed the customer acknowledgment UI, API route, response/model fields, admin indicator, and database columns.
 	Existing database columns are dropped by the API lifespan on its next startup.
