@@ -2800,3 +2800,13 @@ tokens used
 Replaced drag-and-drop in KC’s Existing Gallery with Up and Down buttons. They save immediately through the existing admin API, and stay within the published or archived group. Updated [FEATURES](/opt/SAS/0_KC/FEATURES) and moved the todo to DONE without changing its wording.
 
 `npm run build` passed with existing lint warnings. Changes were committed and pushed: UI `1927131`, SAS `f1746b19`. Both worktrees are clean.
++                            <button className="btn btn-outline-secondary btn-sm ms-auto d-lg-none" type="button" onClick={() => void moveGalleryItem(item.id, 1)} disabled={isUpdatingGallery || index === items.length - 1 || items[index + 1].isPublished !== item.isPublished}><i className="fa-solid fa-arrow-down me-1"></i>Down</button>
+                           </div>
+                         </div></article>
+                       ))}
+
+tokens used
+16,627,759
+Restored drag-and-drop reordering on desktop and kept the Up/Down controls for mobile and tablet layouts. Both methods save immediately through the existing admin API. Updated the tracker and feature notes.
+
+`npm run build` passed with existing lint warnings. Pushed UI commit `2861290` and SAS commit `50db1c0e`; both worktrees are clean.
