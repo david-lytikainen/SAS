@@ -2790,3 +2790,13 @@ HEIC upload works for both requested paths. I checked a synthetic HEIC in a temp
 - Safari 17+ supports displaying HEIC; other browsers may not.
 
 I moved the original todo to DONE and recorded the result in [0_KC/1_AGENT_TODOS](/opt/SAS/0_KC/1_AGENT_TODOS). No application code changed. Committed and pushed as `1a048630`.
++                            <button className="btn btn-outline-secondary btn-sm ms-auto" type="button" onClick={() => void moveGalleryItem(item.id, 1)} disabled={isUpdatingGallery || index === items.length - 1 || items[index + 1].isPublished !== item.isPublished}><i className="fa-solid fa-arrow-down me-1"></i>Down</button>
+                           </div>
+                         </div></article>
+                       ))}
+
+tokens used
+16,602,099
+Replaced drag-and-drop in KC’s Existing Gallery with Up and Down buttons. They save immediately through the existing admin API, and stay within the published or archived group. Updated [FEATURES](/opt/SAS/0_KC/FEATURES) and moved the todo to DONE without changing its wording.
+
+`npm run build` passed with existing lint warnings. Changes were committed and pushed: UI `1927131`, SAS `f1746b19`. Both worktrees are clean.
