@@ -44,4 +44,4 @@
 - Gallery Inquiry Rewards: When a gallery inquiry customer proceeds to checkout, an unused review reward for their known email is applied automatically and shown in Stripe Checkout.
 - Paid Gallery Orders: Buy Now and gallery inquiry purchases appear in All Orders only after Stripe confirms payment; the order page also verifies paid sessions when the customer returns.
 - Gallery Preview Navigation: On Kyra's profile page, use the left and right arrow controls below the gallery preview to browse item groups; the controls wrap from the last group to the first.
-- Gallery Item Ordering: In Kyra's profile, use Up/Down on Existing Gallery cards to reorder items; changes save immediately.
+- Gallery Item Ordering: In Kyra's profile, use Up/Down on mobile to reorder Existing Gallery cards; drag cards on desktop. Changes save immediately.
