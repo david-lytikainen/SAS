@@ -18,3 +18,4 @@ Coding guidelines
 - make all date, pickers first have you pick the year, then have you pick the month, then have you pick the day (there is one in sas-ui)
 - New apps should follow the same stack and coding style as the existing DAVID and KC apps.
 - always put the className as the first directive in every tag
+- use d-flex as much as possible for elt positioning and stuff
