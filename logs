@@ -2810,3 +2810,13 @@ tokens used
 Restored drag-and-drop reordering on desktop and kept the Up/Down controls for mobile and tablet layouts. Both methods save immediately through the existing admin API. Updated the tracker and feature notes.
 
 `npm run build` passed with existing lint warnings. Pushed UI commit `2861290` and SAS commit `50db1c0e`; both worktrees are clean.
++	Confirmed in an isolated synthetic HEIC check: registering `pillow-heif` lets the existing AVIF encoder convert HEIC to AVIF (463-byte synthetic HEIC to 302-byte AVIF). KC does not currently include or register a HEIC decoder. No app code changed per request.
+ - did you replace it or only for mobile? i want drag and drop for PC still.
+ 	Kept desktop drag-and-drop and made Up/Down controls mobile-only.
+ 
+
+tokens used
+16,784,074
+Yes. KC’s current gallery path doesn’t convert HEIC because it has no HEIC decoder. In an isolated check with a synthetic HEIC, registering `pillow-heif` allowed the existing AVIF encoder to convert it successfully.
+
+I recorded the result in [0_KC/1_AGENT_TODOS](/opt/SAS/0_KC/1_AGENT_TODOS). I didn’t change app code, as requested. Committed and pushed as `798d504b`.
