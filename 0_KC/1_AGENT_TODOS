@@ -1,6 +1,9 @@
 TODO
-- i see the code explain how it works from the controller call to the conversion. how does it know to only do it on HEIC? how does it work with the defs below it? 
+-
 DONE
+- i see the code explain how it works from the controller call to the conversion. how does it know to only do it on HEIC? how does it work with the defs below it? 
+	The admin gallery create/update routes call `upload_gallery_images`, which reads each uploaded file and passes its bytes, filename, and browser MIME type to `prepare_image_upload`. `register_heif_opener` runs once when this module is imported; it adds HEIC decoding to Pillow's shared `Image.open` registry before any controller calls the helper. It does not trigger conversion by itself. `Image.open` identifies formats from the file contents, so the helper now opens HEIC as well as the other supported formats. The helper converts every image it can open to AVIF, not just HEIC, then returns AVIF bytes, an `.avif` filename, and `image/avif` for the controller to store in S3. If opening or AVIF conversion fails, it returns the original bytes, filename, and MIME type. This helper is currently used for gallery item uploads; commission reference uploads do not call it.
+
 - add it as simply as possible
 	Added HEIC decoding before the existing AVIF conversion, preserving the original-file fallback.
 

@@ -1,4 +1,6 @@
 UNANSWERED
+- i see the code explain how it works from the controller call to the conversion. how does it know to only do it on HEIC? how does it work with the defs below it?
+	
 
 ANSWERED
 - is there any use to the confirmed delivery for the client? I don't really understand the operational significance of having them do this.
