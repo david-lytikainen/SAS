@@ -1,5 +1,5 @@
 TODO
--
+- i see the code explain how it works from the controller call to the conversion. how does it know to only do it on HEIC? how does it work with the defs below it? 
 DONE
 - add it as simply as possible
 	Added HEIC decoding before the existing AVIF conversion, preserving the original-file fallback.
