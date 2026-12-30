@@ -1,5 +1,5 @@
 TODO
--
+- add it as simply as possible
 DONE
 - so upload from iphone photo gallery to create gallery item does not compress to AVIF currently? is there a way to implement tjay? dont code yet
 	Confirmed in an isolated synthetic HEIC check: registering `pillow-heif` lets the existing AVIF encoder convert HEIC to AVIF (463-byte synthetic HEIC to 302-byte AVIF). KC does not currently include or register a HEIC decoder. No app code changed per request.
