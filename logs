@@ -2830,3 +2830,13 @@ tokens used
 Added HEIC decoding to KC’s existing gallery AVIF upload path. iPhone HEIC photos selected in the admin gallery editor can now be converted before S3 upload; if conversion fails, the existing fallback keeps the original. I pinned `pillow-heif` 1.8.1 because its maintainers list it as compatible with Pillow 11, which KC already uses. [Plugin setup](https://pillow-heif.readthedocs.io/en/stable/pillow-plugin.html) · [Compatibility notes](https://github.com/bigcat88/pillow_heif/releases)
 
 Updated the tracker and `FEATURES`. I did not run app tests. Pushed API commit `22cd0f8` and SAS commit `2dafed08`; all worktrees are clean.
++
+ - add it as simply as possible
+ 	Added HEIC decoding before the existing AVIF conversion, preserving the original-file fallback.
+ 
+
+tokens used
+16,824,996
+It doesn’t convert only HEIC. The admin gallery create/update controller sends every uploaded image to `prepare_image_upload`; Pillow identifies the format from the file contents. HEIC registration just lets Pillow open HEIC files. The helper then converts every image it can open to AVIF, and falls back to the original if conversion fails. The registration runs once when the module loads, before the controller calls the helper.
+
+I added that explanation under the todo and copied your question verbatim into `0_KC/0_QUESTIONS` for discussion. No code changed. Committed and pushed as `2b64c1b7`; the worktree is clean.
